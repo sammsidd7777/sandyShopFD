@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Navigate } from "react-router-dom";
-import { HelpCircle, MessageSquare, Send } from "lucide-react";
+import { MessageSquare, Send } from "lucide-react";
 import toast from "react-hot-toast";
 import Header from "../component/Header";
 import Footer from "../component/Footer";
+import ScrollProgressHUD from "../component/luxury/ScrollProgressHUD";
+import { SplitText } from "../component/luxury/AnimatedText";
 import {
   useCreateTicketMutation,
   useGetCurrentUserQuery,
@@ -26,19 +28,19 @@ const SupportPage = () => {
   const [replyDrafts, setReplyDrafts] = useState({});
 
   if (userError?.status === 401) {
-    return <Navigate to="/login" replace state={{ message: "Sign in to access Customer Support." }} />;
+    return <Navigate to="/login" replace state={{ message: "Sign in to access Client Concierge." }} />;
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       await createTicket({ subject, category, orderId: orderId || undefined, message }).unwrap();
-      toast.success("Support ticket submitted");
+      toast.success("Client inquiry submitted");
       setSubject("");
       setOrderId("");
       setMessage("");
     } catch (err) {
-      toast.error(err?.data?.message || "Could not submit ticket");
+      toast.error(err?.data?.message || "Could not submit inquiry");
     }
   };
 
@@ -57,46 +59,49 @@ const SupportPage = () => {
   return (
     <>
       <Header />
-      <main className="support-page">
-        <div className="content-wrap">
-          <div className="page-heading">
-            <p className="eyebrow"><HelpCircle size={13} /> Customer Support</p>
-            <h1>How can we help?</h1>
-            <p>Open a support request for orders, returns, payments, or sizing — our team replies directly here.</p>
+      <ScrollProgressHUD />
+      <main className="lux-inner-page">
+        <div className="lux-section-wrap">
+          <div className="lux-inner-heading">
+            <span className="lux-eyebrow">CLIENT SERVICES</span>
+            <SplitText text="Private Concierge" as="h1" trigger="mount" className="lux-shop-title" />
+            <p className="lux-shop-lead">
+              Direct assistance with sizing, orders, returns, and private acquisitions.
+            </p>
           </div>
 
           {checkingUser ? (
-            <p className="loading-state">Checking account…</p>
+            <p className="lux-loading-state">VERIFYING ACCOUNT…</p>
           ) : (
-            <div className="support-grid">
-              <section className="support-card">
-                <h2>Create a support ticket</h2>
-                <form className="management-form" onSubmit={handleSubmit}>
-                  <div>
-                    <label htmlFor="ticket-subject">Subject</label>
+            <div className="lux-support-grid">
+              <section className="lux-support-card">
+                <h2>OPEN AN INQUIRY</h2>
+                <form className="lux-auth-form" onSubmit={handleSubmit}>
+                  <div className="lux-field">
+                    <label htmlFor="ticket-subject">SUBJECT</label>
                     <input
                       id="ticket-subject"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      placeholder="Brief summary of your issue"
+                      placeholder="Brief summary of your inquiry"
                       required
                     />
                   </div>
-                  <div className="management-form-grid">
-                    <div>
-                      <label htmlFor="ticket-category">Category</label>
+                  <div className="lux-checkout-grid">
+                    <div className="lux-field">
+                      <label htmlFor="ticket-category">DEPARTMENT</label>
                       <select id="ticket-category" value={category} onChange={(e) => setCategory(e.target.value)}>
-                        <option value="order">Order issue</option>
-                        <option value="shipping">Shipping &amp; delivery</option>
+                        <option value="order">Order inquiry</option>
+                        <option value="shipping">Shipping &amp; dispatch</option>
                         <option value="payment">Payment &amp; refund</option>
                         <option value="return">Return / exchange</option>
-                        <option value="product">Product inquiry</option>
-                        <option value="account">Account help</option>
+                        <option value="product">Garment &amp; sizing</option>
+                        <option value="account">Account assistance</option>
                         <option value="other">Other</option>
                       </select>
                     </div>
-                    <div>
-                      <label htmlFor="ticket-order">Related order (optional)</label>
+                    <div className="lux-field">
+                      <label htmlFor="ticket-order">RELATED ORDER (OPTIONAL)</label>
                       <select id="ticket-order" value={orderId} onChange={(e) => setOrderId(e.target.value)}>
                         <option value="">None</option>
                         {(ordersData?.orders ?? []).map((o) => (
@@ -107,33 +112,35 @@ const SupportPage = () => {
                       </select>
                     </div>
                   </div>
-                  <div>
-                    <label htmlFor="ticket-message">Message</label>
+                  <div className="lux-field">
+                    <label htmlFor="ticket-message">MESSAGE</label>
                     <textarea
                       id="ticket-message"
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Share details so we can resolve this quickly…"
+                      placeholder="Share details so our advisors can assist promptly…"
                       required
                     />
                   </div>
-                  <button type="submit" className="button-primary" disabled={creating}>
-                    <Send size={15} /> {creating ? "Submitting…" : "Submit ticket"}
+                  <button type="submit" className="lux-btn-dark" disabled={creating}>
+                    <Send size={14} /> <span>{creating ? "SUBMITTING…" : "SUBMIT INQUIRY"}</span>
                   </button>
                 </form>
               </section>
 
-              <section className="support-card">
-                <h2><MessageSquare size={17} /> Your tickets ({tickets.length})</h2>
+              <section className="lux-support-card">
+                <h2>
+                  <MessageSquare size={15} /> YOUR INQUIRIES ({tickets.length})
+                </h2>
                 {isLoading ? (
-                  <p className="loading-state">Loading tickets…</p>
+                  <p className="lux-loading-state">LOADING INQUIRIES…</p>
                 ) : tickets.length === 0 ? (
-                  <p className="empty-state">You have no support tickets yet.</p>
+                  <p className="lux-empty-state compact">You have no active inquiries.</p>
                 ) : (
                   <div className="ticket-list">
                     {tickets.map((t) => (
-                      <article key={t._id} className="ticket-item">
+                      <article key={t._id} className="ticket-item lux-ticket-item">
                         <header>
                           <div>
                             <strong>{t.subject}</strong>
@@ -146,7 +153,7 @@ const SupportPage = () => {
                           <div className="ticket-replies">
                             {t.replies.map((r, idx) => (
                               <div key={r._id || idx} className={`ticket-reply ${r.senderRole}`}>
-                                <b>{r.senderRole === "admin" ? "Support Team" : "You"}</b>
+                                <b>{r.senderRole === "admin" ? "Client Advisor" : "You"}</b>
                                 <p>{r.message}</p>
                               </div>
                             ))}
@@ -155,12 +162,12 @@ const SupportPage = () => {
                         {t.status !== "closed" && (
                           <div className="ticket-reply-box">
                             <input
-                              placeholder="Write a follow-up reply…"
+                              placeholder="Write a follow-up note…"
                               value={replyDrafts[t._id] || ""}
                               onChange={(e) => setReplyDrafts((prev) => ({ ...prev, [t._id]: e.target.value }))}
                             />
                             <button type="button" disabled={replying} onClick={() => handleReply(t._id)}>
-                              Reply
+                              SEND
                             </button>
                           </div>
                         )}

@@ -113,6 +113,30 @@ const Addproduct = () => {
               <textarea id="productDescription" name="productDescription" rows={3} required placeholder="Material, fit, and key craft details" />
             </div>
 
+            <div className="management-form-grid">
+              <div>
+                <label htmlFor="garmentCategory">AI Try-On Garment Category</label>
+                <select id="garmentCategory" name="garmentCategory" defaultValue="auto">
+                  <option value="auto">Auto-detect</option>
+                  <option value="tops">Tops / Coats / Blazers / Shirts</option>
+                  <option value="bottoms">Bottoms / Trousers / Skirts</option>
+                  <option value="one-pieces">One-Pieces / Dresses / Jumpsuits</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="fabric">Fabric &amp; Material Composition</label>
+                <input id="fabric" name="fabric" placeholder="100% Virgin Italian Wool" />
+              </div>
+              <div>
+                <label htmlFor="model3dUrl">3D Model URL (optional .glb/.gltf HTTPS URL)</label>
+                <input id="model3dUrl" name="model3dUrl" placeholder="https://cdn.example.com/garment.glb" />
+              </div>
+              <div>
+                <label htmlFor="model3d">Or Upload 3D Model (.glb / .gltf, max 25MB)</label>
+                <input id="model3d" type="file" name="model3d" accept=".glb,.gltf" />
+              </div>
+            </div>
+
             {moods.length > 0 && (
               <div>
                 <label>Shop by Mood tags</label>

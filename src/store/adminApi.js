@@ -290,6 +290,14 @@ export const adminApi = createApi({
     }),
 
     // --- TRY-ON ---
+    getTryOnStatus: builder.query({
+      query: () => "/tryon/status",
+      transformResponse: unwrapData,
+    }),
+    uploadTryOnPhoto: builder.mutation({
+      query: (body) => ({ url: "/tryon/upload", method: "POST", body }),
+      transformResponse: unwrapData,
+    }),
     getTryOnHistory: builder.query({
       query: () => "/tryon/history",
       transformResponse: (res) => res.data.sessions,
@@ -297,6 +305,15 @@ export const adminApi = createApi({
     }),
     generateTryOn: builder.mutation({
       query: (body) => ({ url: "/tryon/generate", method: "POST", body }),
+      transformResponse: unwrapData,
+      invalidatesTags: ["TryOn"],
+    }),
+    toggleSaveTryOnSession: builder.mutation({
+      query: ({ id, saved }) => ({
+        url: `/tryon/${id}/save`,
+        method: "PATCH",
+        body: { saved },
+      }),
       transformResponse: (res) => res.data.session,
       invalidatesTags: ["TryOn"],
     }),
@@ -552,8 +569,11 @@ export const {
   useMarkNotificationReadMutation,
   useMarkAllNotificationsReadMutation,
   useBroadcastNotificationMutation,
+  useGetTryOnStatusQuery,
+  useUploadTryOnPhotoMutation,
   useGetTryOnHistoryQuery,
   useGenerateTryOnMutation,
+  useToggleSaveTryOnSessionMutation,
   useDeleteTryOnSessionMutation,
   useGetChatbotConfigQuery,
   useGetAdminChatbotConfigQuery,
