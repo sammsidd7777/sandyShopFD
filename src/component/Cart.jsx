@@ -1,24 +1,21 @@
 import { useCallback, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, Minus, Plus, Tag, Trash2 } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";
-import { Link, useNavigate } from "react-router-dom";
-import { Tag } from "lucide-react";
+import ScrollProgressHUD from "./luxury/ScrollProgressHUD";
+import { SplitText } from "./luxury/AnimatedText";
 import { apiRequest, imageUrl } from "../lib/api";
+import { useLocale } from "../context/LocaleContext";
 import {
   useCreateOrderMutation,
   useGetPublicSettingsQuery,
   useValidateCouponMutation,
 } from "../store/adminApi";
 
-const formatPrice = (price) =>
-  new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(price);
-
 const Cart = () => {
   const navigate = useNavigate();
+  const { formatPrice } = useLocale();
   const [cart, setCart] = useState({ items: [], totalQuantity: 0, totalPrice: 0 });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -51,7 +48,7 @@ const Cart = () => {
       setAppliedCoupon(res);
     } catch (err) {
       setAppliedCoupon(null);
-      setCouponError(err?.data?.message || "Invalid coupon code");
+      setCouponError(err?.data?.message || "Invalid privilege code");
     }
   };
 
@@ -119,40 +116,57 @@ const Cart = () => {
   return (
     <>
       <Header />
-      <main className="cart-page">
-        <div className="content-wrap">
-          <div className="page-heading">
-            <p className="eyebrow">Your selection</p>
-            <h1>Your bag</h1>
-            {!loading && <p>{cart.totalQuantity} {cart.totalQuantity === 1 ? "item" : "items"}</p>}
+      <ScrollProgressHUD />
+      <main className="lux-inner-page">
+        <div className="lux-section-wrap">
+          <div className="lux-inner-heading">
+            <span className="lux-eyebrow">YOUR SELECTION</span>
+            <SplitText text="Shopping Bag" as="h1" trigger="mount" className="lux-shop-title" />
+            {!loading && (
+              <p className="lux-shop-lead">
+                {cart.totalQuantity} {cart.totalQuantity === 1 ? "piece" : "pieces"} selected for acquisition.
+              </p>
+            )}
           </div>
-          {error && <p className="error-state" role="alert">{error}</p>}
-          {loading && <p className="loading-state" role="status">Loading your bag…</p>}
+
+          {error && <p className="lux-alert error" role="alert">{error}</p>}
+          {loading && <p className="lux-loading-state" role="status">LOADING SHOPPING BAG…</p>}
+
           {!loading && cart.items.length === 0 && (
-            <div className="empty-state">
-              <p>Your bag is waiting for something special.</p>
-              <Link className="button-primary" to="/shop">Explore the collection</Link>
+            <div className="lux-empty-state">
+              <p>Your shopping bag is currently empty.</p>
+              <Link className="lux-btn-dark" to="/shop">
+                <span>EXPLORE THE COLLECTION</span>
+                <ArrowRight size={14} />
+              </Link>
             </div>
           )}
+
           {!loading && cart.items.length > 0 && (
-            <div className="cart-layout">
-              <div className="cart-list">
+            <div className="lux-cart-layout">
+              <div className="lux-cart-list">
                 {cart.items.map((item) => {
                   const pending = pendingItems.includes(item.productId);
                   return (
-                    <article className="cart-line" key={item.productId}>
-                      {item.image ? <img src={imageUrl(item.image)} alt={item.productTitle} /> : <div className="skeleton" />}
-                      <div>
+                    <article className="lux-cart-line" key={item.productId}>
+                      <div className="lux-cart-thumb">
+                        {item.image ? (
+                          <img src={imageUrl(item.image)} alt={item.productTitle} />
+                        ) : (
+                          <div className="lux-img-placeholder">SANDY.</div>
+                        )}
+                      </div>
+                      <div className="lux-cart-item-info">
                         <h2>{item.productTitle}</h2>
-                        <p>{formatPrice(item.productPrice)}</p>
-                        <div className="quantity-controls" aria-label={`Quantity for ${item.productTitle}`}>
+                        <p className="lux-cart-item-price">{formatPrice(item.productPrice)}</p>
+                        <div className="lux-qty-stepper" aria-label={`Quantity for ${item.productTitle}`}>
                           <button
                             type="button"
                             aria-label="Decrease quantity"
                             disabled={pending}
                             onClick={() => changeQuantity(item, item.quantity - 1)}
                           >
-                            <i className="fa-solid fa-minus" aria-hidden="true" />
+                            <Minus size={13} />
                           </button>
                           <span aria-live="polite">{item.quantity}</span>
                           <button
@@ -161,91 +175,138 @@ const Cart = () => {
                             disabled={pending || item.quantity >= 99}
                             onClick={() => changeQuantity(item, item.quantity + 1)}
                           >
-                            <i className="fa-solid fa-plus" aria-hidden="true" />
+                            <Plus size={13} />
                           </button>
                         </div>
                       </div>
                       <button
-                        className="remove-item"
+                        className="lux-cart-remove"
                         type="button"
                         aria-label={`Remove ${item.productTitle}`}
                         disabled={pending}
                         onClick={() => removeItem(item)}
                       >
-                        <i className="fa-regular fa-trash-can" aria-hidden="true" />
+                        <Trash2 size={15} strokeWidth={1.5} />
                       </button>
                     </article>
                   );
                 })}
               </div>
-              <aside className="cart-summary">
-                <h2>Order summary</h2>
-                <form className="coupon-apply-row" onSubmit={applyCoupon}>
-                  <div className="coupon-input-box">
-                    <Tag size={14} aria-hidden="true" />
+
+              <aside className="lux-cart-summary">
+                <h2>ORDER SUMMARY</h2>
+
+                <form className="lux-coupon-row" onSubmit={applyCoupon}>
+                  <div className="lux-coupon-input">
+                    <Tag size={13} aria-hidden="true" />
                     <input
-                      placeholder="Coupon code"
+                      placeholder="PRIVILEGE CODE"
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                     />
                   </div>
                   <button type="submit" disabled={checkingCoupon}>
-                    {checkingCoupon ? "…" : "Apply"}
+                    {checkingCoupon ? "…" : "APPLY"}
                   </button>
                 </form>
-                {couponError && <p className="error-state" role="alert">{couponError}</p>}
+
+                {couponError && <p className="lux-alert error compact" role="alert">{couponError}</p>}
                 {appliedCoupon && (
-                  <p className="success-state" role="status">
-                    Code <b>{appliedCoupon.coupon.code}</b> saved {formatPrice(discountAmount)}!
+                  <p className="lux-alert success compact" role="status">
+                    Code <b>{appliedCoupon.coupon.code}</b> saved {formatPrice(discountAmount)}.
                   </p>
                 )}
 
-                <div className="summary-row"><span>Items ({cart.totalQuantity})</span><span>{formatPrice(cart.totalPrice)}</span></div>
+                <div className="lux-summary-line">
+                  <span>Items ({cart.totalQuantity})</span>
+                  <span>{formatPrice(cart.totalPrice)}</span>
+                </div>
                 {discountAmount > 0 && (
-                  <div className="summary-row"><span>Coupon discount</span><span>-{formatPrice(discountAmount)}</span></div>
+                  <div className="lux-summary-line">
+                    <span>Privilege discount</span>
+                    <span>−{formatPrice(discountAmount)}</span>
+                  </div>
                 )}
-                <div className="summary-row">
-                  <span>Shipping</span>
-                  <span>{shippingFee === 0 ? "Free" : formatPrice(shippingFee)}</span>
+                <div className="lux-summary-line">
+                  <span>Express shipping</span>
+                  <span>{shippingFee === 0 ? "COMPLIMENTARY" : formatPrice(shippingFee)}</span>
                 </div>
                 {taxAmount > 0 && (
-                  <div className="summary-row">
+                  <div className="lux-summary-line">
                     <span>{settings?.tax?.label || "Tax"} ({settings?.tax?.ratePercent}%)</span>
                     <span>{formatPrice(taxAmount)}</span>
                   </div>
                 )}
-                <div className="summary-row total"><span>Total</span><span>{formatPrice(grandTotal)}</span></div>
+                <div className="lux-summary-line total">
+                  <span>TOTAL</span>
+                  <span>{formatPrice(grandTotal)}</span>
+                </div>
+
                 {!checkoutOpen ? (
-                  <button className="button-primary" type="button" onClick={() => setCheckoutOpen(true)}>
-                    Continue to checkout
+                  <button
+                    className="lux-btn-dark full"
+                    type="button"
+                    onClick={() => setCheckoutOpen(true)}
+                  >
+                    <span>PROCEED TO CHECKOUT</span>
+                    <ArrowRight size={14} />
                   </button>
                 ) : (
-                  <form className="checkout-address-form" onSubmit={placeOrder}>
-                    <h3>Delivery &amp; payment</h3>
-                    <label htmlFor="checkout-payment">Payment method</label>
-                    <select id="checkout-payment" value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
+                  <form className="lux-checkout-form" onSubmit={placeOrder}>
+                    <h3>DELIVERY &amp; PAYMENT</h3>
+                    <label htmlFor="checkout-payment">PAYMENT METHOD</label>
+                    <select
+                      id="checkout-payment"
+                      value={paymentMethod}
+                      onChange={(e) => setPaymentMethod(e.target.value)}
+                    >
                       <option value="cod">Cash on Delivery</option>
                       <option value="upi">UPI</option>
                       <option value="razorpay">Razorpay Online</option>
                       <option value="card">Credit / Debit Card</option>
                     </select>
-                    <label htmlFor="checkout-flat">Flat / house number</label>
+                    <label htmlFor="checkout-flat">FLAT / HOUSE NUMBER</label>
                     <input id="checkout-flat" name="FlatNo" required maxLength={100} />
-                    <label htmlFor="checkout-address">Street / address</label>
+                    <label htmlFor="checkout-address">STREET / ADDRESS</label>
                     <input id="checkout-address" name="AddressNo" required maxLength={160} />
-                    <div className="checkout-address-grid">
-                      <div><label htmlFor="checkout-city">City</label><input id="checkout-city" name="city" required maxLength={80} /></div>
-                      <div><label htmlFor="checkout-state">State</label><input id="checkout-state" name="state" required maxLength={80} /></div>
+                    <div className="lux-checkout-grid">
+                      <div>
+                        <label htmlFor="checkout-city">CITY</label>
+                        <input id="checkout-city" name="city" required maxLength={80} />
+                      </div>
+                      <div>
+                        <label htmlFor="checkout-state">STATE</label>
+                        <input id="checkout-state" name="state" required maxLength={80} />
+                      </div>
                     </div>
-                    <label htmlFor="checkout-pin">PIN code</label>
-                    <input id="checkout-pin" name="pinCode" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required />
-                    <p className="product-card-meta">Stock is reserved automatically when your order is placed.</p>
-                    {checkoutError && <p className="error-state" role="alert">{checkoutError}</p>}
-                    <button className="button-primary" type="submit" disabled={isPlacingOrder}>{isPlacingOrder ? "Placing order…" : `Place order (${formatPrice(grandTotal)})`}</button>
-                    <button className="checkout-cancel-button" type="button" disabled={isPlacingOrder} onClick={() => setCheckoutOpen(false)}>Back to bag</button>
+                    <label htmlFor="checkout-pin">PIN CODE</label>
+                    <input
+                      id="checkout-pin"
+                      name="pinCode"
+                      inputMode="numeric"
+                      pattern="[0-9]{6}"
+                      maxLength={6}
+                      required
+                    />
+                    <p className="lux-checkout-note">Inventory is reserved immediately upon order confirmation.</p>
+                    {checkoutError && <p className="lux-alert error compact" role="alert">{checkoutError}</p>}
+                    <button className="lux-btn-dark full" type="submit" disabled={isPlacingOrder}>
+                      {isPlacingOrder ? "PROCESSING ORDER…" : `PLACE ORDER (${formatPrice(grandTotal)})`}
+                    </button>
+                    <button
+                      className="lux-btn-outline full"
+                      type="button"
+                      disabled={isPlacingOrder}
+                      onClick={() => setCheckoutOpen(false)}
+                    >
+                      BACK TO SUMMARY
+                    </button>
                   </form>
                 )}
-                <Link className="cart-orders-link" to="/orders">View my orders</Link>
+
+                <Link className="lux-summary-orders-link" to="/orders">
+                  VIEW MY ORDER HISTORY
+                </Link>
               </aside>
             </div>
           )}

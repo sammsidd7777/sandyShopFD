@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Eye, EyeOff, Lock, Mail, Phone, User } from "lucide-react";
+import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { apiRequest } from "../lib/api";
+import { SplitText } from "./luxury/AnimatedText";
 
 const SingUp = () => {
   const navigate = useNavigate();
@@ -32,110 +33,92 @@ const SingUp = () => {
   }
 
   return (
-    <main className="auth-page auth-refined">
-      <div className="auth-topbar">
-        <Link className="auth-brand" to="/">
-          SANDY<span>.</span>
-        </Link>
-        <Link className="auth-back-link" to="/shop">
-          Continue shopping <ArrowRight size={14} aria-hidden="true" />
-        </Link>
+    <main className="lux-auth-split">
+      <div className="lux-auth-visual" aria-hidden="true">
+        <img src="/editorial/women.jpg" alt="" />
+        <div className="lux-auth-visual-shade" />
+        <div className="lux-auth-visual-copy">
+          <Link className="lux-auth-brand-light" to="/">SANDY.</Link>
+          <div>
+            <span className="lux-eyebrow light">JOIN THE HOUSE</span>
+            <p>Archive virtual try-on silhouettes, manage orders, and receive private collection invitations.</p>
+          </div>
+        </div>
       </div>
 
-      <motion.section
-        className="auth-card signup-card"
-        aria-labelledby="signup-title"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
-      >
-        <p className="eyebrow">Join Sandy Store</p>
-        <h1 id="signup-title">Create your account</h1>
-        <p className="auth-description">Save virtual try-on previews, track orders in real time, and unlock member offers.</p>
+      <div className="lux-auth-panel">
+        <div className="lux-auth-topbar">
+          <Link className="lux-auth-brand-mobile" to="/">SANDY.</Link>
+          <Link className="lux-auth-back" to="/shop">
+            CONTINUE BROWSING <ArrowRight size={13} />
+          </Link>
+        </div>
 
-        <form className="auth-form" onSubmit={signupHandler}>
-          <label htmlFor="signup-name">Full name</label>
-          <div className="auth-input-wrap">
-            <User size={16} className="auth-input-icon" aria-hidden="true" />
-            <input
-              id="signup-name"
-              name="name"
-              type="text"
-              autoComplete="name"
-              maxLength={100}
-              placeholder="Your full name"
-              required
-            />
-          </div>
+        <motion.section
+          className="lux-auth-box"
+          aria-labelledby="signup-title"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <span className="lux-eyebrow">NEW CLIENT REGISTRATION</span>
+          <SplitText text="Create Account" as="h1" trigger="mount" id="signup-title" className="lux-auth-title" />
+          <p className="lux-auth-sub">Register to access your wardrobe archive and real-time deliveries.</p>
 
-          <label htmlFor="signup-phone">Phone number</label>
-          <div className="auth-input-wrap">
-            <Phone size={16} className="auth-input-icon" aria-hidden="true" />
-            <input
-              id="signup-phone"
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              placeholder="+91 98765 43210"
-              required
-            />
-          </div>
+          <form className="lux-auth-form" onSubmit={signupHandler}>
+            <div className="lux-field">
+              <label htmlFor="signup-name">FULL NAME</label>
+              <input id="signup-name" name="name" type="text" autoComplete="name" maxLength={100} placeholder="Your full name" required />
+            </div>
 
-          <label htmlFor="signup-email">Email address</label>
-          <div className="auth-input-wrap">
-            <Mail size={16} className="auth-input-icon" aria-hidden="true" />
-            <input
-              id="signup-email"
-              type="email"
-              name="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-              required
-            />
-          </div>
+            <div className="lux-field">
+              <label htmlFor="signup-phone">TELEPHONE</label>
+              <input id="signup-phone" name="phone" type="tel" autoComplete="tel" placeholder="+91 98765 43210" required />
+            </div>
 
-          <label htmlFor="signup-password">
-            Password <span>At least 8 characters</span>
-          </label>
-          <div className="auth-password-field auth-input-wrap">
-            <Lock size={16} className="auth-input-icon" aria-hidden="true" />
-            <input
-              id="signup-password"
-              type={showPassword ? "text" : "password"}
-              name="password"
-              autoComplete="new-password"
-              minLength={8}
-              maxLength={128}
-              placeholder="Create a strong password"
-              required
-            />
-            <button
-              type="button"
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              onClick={() => setShowPassword((value) => !value)}
-            >
-              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+            <div className="lux-field">
+              <label htmlFor="signup-email">EMAIL ADDRESS</label>
+              <input id="signup-email" type="email" name="email" autoComplete="email" placeholder="name@domain.com" required />
+            </div>
+
+            <div className="lux-field">
+              <label htmlFor="signup-password">PASSWORD (MIN 8 CHARACTERS)</label>
+              <div className="lux-password-wrap">
+                <input
+                  id="signup-password"
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  autoComplete="new-password"
+                  minLength={8}
+                  maxLength={128}
+                  placeholder="Create a strong password"
+                  required
+                />
+                <button
+                  type="button"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  onClick={() => setShowPassword((value) => !value)}
+                >
+                  {showPassword ? <EyeOff size={16} strokeWidth={1.5} /> : <Eye size={16} strokeWidth={1.5} />}
+                </button>
+              </div>
+            </div>
+
+            {error && <p className="lux-alert error compact" role="alert">{error}</p>}
+
+            <button className="lux-btn-dark full" type="submit" disabled={submitting}>
+              <span>{submitting ? "CREATING ACCOUNT…" : "CREATE ACCOUNT"}</span>
+              <ArrowRight size={14} />
             </button>
-          </div>
+          </form>
 
-          {error && (
-            <p className="error-state" role="alert">
-              {error}
-            </p>
-          )}
+          <p className="lux-auth-switch">
+            Already registered? <Link to="/login">SIGN IN</Link>
+          </p>
+        </motion.section>
 
-          <button className="auth-submit" type="submit" disabled={submitting}>
-            {submitting ? "Creating account…" : "Create account"}
-          </button>
-        </form>
-
-        <p className="auth-switch">
-          Already have an account? <Link to="/login">Sign in</Link>
-        </p>
-        <small className="auth-legal">By continuing, you agree to our Terms and Privacy Policy.</small>
-      </motion.section>
-
-      <footer className="auth-footer">Sandy Store · Everyday, elevated</footer>
+        <footer className="lux-auth-foot">BY CONTINUING YOU AGREE TO OUR TERMS &amp; PRIVACY POLICY</footer>
+      </div>
     </main>
   );
 };

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   BarChart3,
@@ -41,6 +41,15 @@ const AdminPlane = () => {
   const canViewCustomers = superadmin || permissions.includes("users.read");
   const canManageOrders = superadmin || permissions.includes("orders.manage");
 
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
   const logout = async () => {
     setLogoutError("");
     try {
@@ -72,26 +81,36 @@ const AdminPlane = () => {
           className="admin-mobile-toggle"
           onClick={() => setMobileOpen((o) => !o)}
           aria-label="Toggle admin menu"
+          aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          {mobileOpen ? <X size={19} /> : <Menu size={19} />}
         </button>
         <Link className="admin-brand" to="/admin/panel">
           <span className="admin-brand-mark">S</span>
-          <span className="admin-brand-copy"><b>SANDY.</b><small>ADMIN</small></span>
+          <span className="admin-brand-copy"><b>SANDY.</b><small>ATELIER CRM</small></span>
         </Link>
         <Link className="admin-storefront-link" to="/" title="View storefront">
-          <Store size={17} />
+          <Store size={16} />
         </Link>
       </div>
 
+      {mobileOpen && (
+        <button
+          type="button"
+          className="admin-sidebar-backdrop"
+          aria-label="Close navigation menu"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+
       <aside className={`admin-sidebar${mobileOpen ? " mobile-open" : ""}`}>
         <div className="admin-sidebar-toprow">
-          <Link className="admin-brand" to="/admin/panel" aria-label="Sandy Store admin home">
+          <Link className="admin-brand" to="/admin/panel" aria-label="SANDY Atelier CRM home">
             <span className="admin-brand-mark">S</span>
-            <span className="admin-brand-copy"><b>SANDY.</b><small>CRM ADMIN</small></span>
+            <span className="admin-brand-copy"><b>SANDY.</b><small>ATELIER CRM</small></span>
           </Link>
           <Link className="admin-storefront-chip" to="/" title="Open Storefront">
-            <Store size={14} /> Store
+            <Store size={12} /> Store
           </Link>
         </div>
 
@@ -136,6 +155,11 @@ const AdminPlane = () => {
           <div className="sidebar-group">
             <span className="sidebar-group-label">System</span>
             {sidebarLink("/admin/settings", "Store settings", Settings2)}
+            <Link className="admin-sidebar-link" to="/try-on" onClick={() => setMobileOpen(false)}>
+              <Sparkles size={17} strokeWidth={1.7} aria-hidden="true" />
+              <span>AI Try-On Studio</span>
+              <ChevronRight className="sidebar-chevron" size={14} aria-hidden="true" />
+            </Link>
             <Link className="admin-sidebar-link" to="/userdetail">
               <CircleUserRound size={17} strokeWidth={1.7} aria-hidden="true" />
               <span>Account &amp; password</span>

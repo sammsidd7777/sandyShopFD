@@ -1,12 +1,5 @@
-import React from 'react'
-import SingUp from '../component/SingUp'
+import SingUp from "../component/SingUp";
 
-const SingupPage = () => {
-  return (
-    <div>
-        <SingUp />
-    </div>
-  )
-}
+const SingupPage = () => <SingUp />;
 
-export default SingupPage
+export default SingupPage;

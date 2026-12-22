@@ -1,0 +1,4631 @@
+/* ==========================================================================
+   SANDY. — ARCHITECTURAL MINIMALIST LUXURY FASHION DESIGN SYSTEM
+   ZARA / TOTÊME / COS / AWWWARDS EDITORIAL LANGUAGE
+   ========================================================================== */
+
+:root {
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-editorial: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+
+  --lux-obsidian: #0a0a0a;
+  --lux-ink: #111111;
+  --lux-charcoal: #1c1c1c;
+  --lux-white: #ffffff;
+  --lux-alabaster: #f7f6f2;
+  --lux-stone: #eeece7;
+  --lux-sand: #e3dfd7;
+  --lux-muted: #6c6b68;
+  --lux-line: rgba(17, 17, 17, 0.12);
+  --lux-line-strong: rgba(17, 17, 17, 0.24);
+  --lux-line-light: rgba(255, 255, 255, 0.18);
+  --lux-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --lux-ease-drama: cubic-bezier(0.76, 0, 0.24, 1);
+  --lux-container: 1400px;
+
+  /* Harmonize base tokens */
+  --ink: #0f0f0f;
+  --muted: #6c6b68;
+  --line: #e4e2dc;
+  --surface: #f7f6f2;
+  --accent: #111111;
+  --accent-soft: #f2f0ec;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis owns smooth scrolling */
+  overflow-x: clip;
+  background: var(--lux-white);
+  color: var(--lux-ink);
+  font-family: var(--font-sans);
+}
+
+body {
+  overflow-x: clip;
+  background: var(--lux-white);
+  color: var(--lux-ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+}
+
+.lux-main {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.lux-section-wrap {
+  width: min(100% - clamp(28px, 6vw, 96px), var(--lux-container));
+  margin: 0 auto;
+}
+
+.lux-section {
+  padding: clamp(72px, 9vw, 136px) 0;
+  position: relative;
+}
+
+.lux-surface-alabaster {
+  background: var(--lux-alabaster);
+}
+
+.lux-border-top {
+  border-top: 1px solid var(--lux-line);
+}
+
+/* Subtle Editorial Film Grain */
+.lux-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.85) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* ==========================================================================
+   PRELOADER CURTAIN
+   ========================================================================== */
+.lux-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  display: grid;
+  place-items: center;
+  will-change: transform;
+}
+
+.lux-preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: min(320px, 80vw);
+}
+
+.lux-preloader-meta {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.lux-preloader-wordmark {
+  display: flex;
+  font-family: var(--font-serif);
+  font-size: clamp(46px, 8vw, 76px);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+.lux-preloader-bar-wrap {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.lux-preloader-bar {
+  height: 100%;
+  background: var(--lux-white);
+  transform-origin: left;
+  transition: transform 80ms linear;
+}
+
+.lux-preloader-counter {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.65);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   CUSTOM EDITORIAL CURSOR & SCROLL PROGRESS HUD
+   ========================================================================== */
+.lux-cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.lux-cursor-layer.hidden {
+  opacity: 0;
+}
+
+.lux-cursor-dot,
+.lux-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.lux-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--lux-obsidian);
+  mix-blend-mode: difference;
+  transition: opacity 0.2s ease;
+}
+
+.lux-cursor-dot.active {
+  opacity: 0;
+}
+
+.lux-cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.45);
+  display: grid;
+  place-items: center;
+  transition: width 0.3s var(--lux-ease), height 0.3s var(--lux-ease),
+    margin 0.3s var(--lux-ease), background 0.25s ease, border-color 0.25s ease;
+}
+
+.lux-cursor-ring.active {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-color: var(--lux-obsidian);
+  background: rgba(10, 10, 10, 0.08);
+}
+
+.lux-cursor-ring.has-label {
+  width: 78px;
+  height: 78px;
+  margin: -39px 0 0 -39px;
+  background: rgba(10, 10, 10, 0.9);
+  border-color: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.lux-cursor-ring span {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--lux-white);
+  text-align: center;
+  padding: 0 6px;
+}
+
+.lux-scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 120;
+  pointer-events: none;
+  background: transparent;
+}
+
+.lux-scroll-progress-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--lux-obsidian);
+  transform-origin: left;
+  will-change: transform;
+}
+
+.lux-chapter-hud {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.lux-chapter-pct {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  padding: 3px 6px;
+}
+
+.lux-chapter-hud ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.lux-chapter-hud button {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 3px 0;
+  cursor: pointer;
+}
+
+.lux-chapter-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  transition: transform 0.25s var(--lux-ease), background 0.25s ease;
+}
+
+.lux-chapter-hud button.active .lux-chapter-dot,
+.lux-chapter-hud button:hover .lux-chapter-dot {
+  background: var(--lux-obsidian);
+  transform: scale(1.45);
+}
+
+.lux-chapter-text {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--lux-ink);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 7px;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.22s ease, transform 0.22s var(--lux-ease);
+  pointer-events: none;
+}
+
+.lux-chapter-hud button.active .lux-chapter-text,
+.lux-chapter-hud button:hover .lux-chapter-text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & MOTION PRIMITIVES
+   ========================================================================== */
+.lux-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lux-muted);
+  margin: 0 0 14px;
+}
+
+.lux-eyebrow.light {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.lux-display-h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 4.6vw, 62px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  color: var(--lux-ink);
+}
+
+.lux-display-h2.light {
+  color: var(--lux-white);
+}
+
+.lux-split-text {
+  margin: 0;
+}
+
+.lux-split-line {
+  display: inline;
+}
+
+.lux-split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.lux-split-unit {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.lux-split-space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+.lux-parallax-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--lux-stone);
+}
+
+.lux-parallax-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.lux-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+  flex-wrap: wrap;
+}
+
+/* Scroll-Synchronized Oversized Typography Band */
+.lux-scroll-band {
+  padding: clamp(44px, 6vw, 84px) 0;
+  overflow: hidden;
+  border-top: 1px solid var(--lux-line);
+  border-bottom: 1px solid var(--lux-line);
+  background: var(--lux-white);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lux-scroll-band-track {
+  display: flex;
+  white-space: nowrap;
+  gap: 40px;
+  font-family: var(--font-serif);
+  font-size: clamp(44px, 7.5vw, 112px);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--lux-ink);
+  will-change: transform;
+}
+
+.lux-scroll-band-track.italic {
+  font-style: italic;
+  color: rgba(17, 17, 17, 0.28);
+}
+
+/* ==========================================================================
+   ARCHITECTURAL BUTTONS & LINKS
+   ========================================================================== */
+.lux-magnetic {
+  transition: transform 0.28s var(--lux-ease);
+  will-change: transform;
+}
+
+.lux-btn-dark,
+.lux-btn-light,
+.lux-btn-outline,
+.lux-btn-ghost-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.28s var(--lux-ease), color 0.28s var(--lux-ease),
+    border-color 0.28s var(--lux-ease), opacity 0.2s ease, transform 0.25s var(--lux-ease);
+}
+
+.lux-btn-dark {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  border: 1px solid var(--lux-obsidian);
+}
+
+.lux-btn-dark:hover:not(:disabled) {
+  background: #262626;
+  border-color: #262626;
+}
+
+.lux-btn-light {
+  background: var(--lux-white);
+  color: var(--lux-obsidian);
+  border: 1px solid var(--lux-white);
+}
+
+.lux-btn-light:hover:not(:disabled) {
+  background: var(--lux-alabaster);
+}
+
+.lux-btn-outline {
+  background: transparent;
+  color: var(--lux-obsidian);
+  border: 1px solid var(--lux-line-strong);
+}
+
+.lux-btn-outline:hover:not(:disabled),
+.lux-btn-outline.active {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  border-color: var(--lux-obsidian);
+}
+
+.lux-btn-ghost-light {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--lux-white);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.lux-btn-ghost-light:hover {
+  background: var(--lux-white);
+  color: var(--lux-obsidian);
+}
+
+.lux-btn-dark.full,
+.lux-btn-outline.full {
+  width: 100%;
+}
+
+.lux-btn-dark:disabled,
+.lux-btn-outline:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lux-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lux-ink);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--lux-ink);
+  transition: opacity 0.22s ease, gap 0.25s var(--lux-ease);
+}
+
+.lux-link-arrow:hover {
+  gap: 13px;
+  opacity: 0.7;
+}
+
+.lux-link-arrow.light {
+  color: var(--lux-white);
+  border-bottom-color: rgba(255, 255, 255, 0.55);
+}
+
+/* ==========================================================================
+   MINIMAL LUXURY NAVIGATION & FULL-SCREEN EDITORIAL MENU
+   ========================================================================== */
+.site-header.lux-header {
+  position: sticky;
+  top: 0;
+  z-index: 95;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--lux-ink);
+  border-bottom: 1px solid var(--lux-line);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: background 0.4s var(--lux-ease), color 0.35s ease, border-color 0.35s ease;
+}
+
+.site-header.lux-header.is-hero-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: transparent;
+  color: var(--lux-ink);
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+}
+
+.site-header.lux-header.is-menu-active {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: transparent;
+  color: var(--lux-white);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: none;
+}
+
+.lux-announcement {
+  min-height: 30px;
+  padding: 6px 16px;
+  background: var(--lux-obsidian);
+  color: rgba(255, 255, 255, 0.88);
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.lux-nav-shell {
+  width: min(100% - clamp(24px, 5vw, 72px), 1560px);
+  height: var(--nav-height, 72px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.lux-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-width: 0;
+}
+
+.lux-hamburger {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  background: transparent;
+  border: 0;
+  padding: 8px 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+.lux-hamburger-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 22px;
+}
+
+.lux-hamburger-lines i {
+  display: block;
+  width: 100%;
+  height: 1.3px;
+  background: currentColor;
+  transition: transform 0.35s var(--lux-ease), opacity 0.25s ease;
+}
+
+.lux-hamburger.open .lux-hamburger-lines i:first-child {
+  transform: translateY(3.6px) rotate(45deg);
+}
+
+.lux-hamburger.open .lux-hamburger-lines i:last-child {
+  transform: translateY(-3.6px) rotate(-45deg);
+}
+
+.lux-hamburger-label {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.lux-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.lux-nav-link {
+  position: relative;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: inherit;
+  padding: 4px 0;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, letter-spacing 0.25s var(--lux-ease);
+}
+
+.lux-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s var(--lux-ease);
+}
+
+.lux-nav-link:hover::after,
+.lux-nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.lux-brand-mark {
+  justify-self: center;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.3vw, 31px);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: inherit;
+  line-height: 1;
+  padding-left: 0.22em;
+}
+
+.lux-nav-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.lux-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 0;
+  padding: 6px 2px;
+  cursor: pointer;
+  color: inherit;
+  transition: opacity 0.2s ease;
+}
+
+.lux-icon-btn:hover {
+  opacity: 0.65;
+}
+
+.lux-action-text {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.lux-audio-btn.playing {
+  color: var(--lux-obsidian);
+}
+
+.lux-admin-tag {
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+}
+
+.lux-badge {
+  position: absolute;
+  top: 0;
+  right: -5px;
+  min-width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  font-size: 9px;
+  display: grid;
+  place-items: center;
+}
+
+.lux-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  min-width: 210px;
+  padding: 12px;
+  background: var(--lux-white);
+  color: var(--lux-ink);
+  border: 1px solid var(--lux-line);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.1);
+  display: grid;
+  gap: 4px;
+  z-index: 120;
+}
+
+.lux-dropdown-menu a {
+  padding: 8px 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lux-dropdown-menu a:hover {
+  background: var(--lux-alabaster);
+}
+
+.lux-dropdown-parent {
+  border-bottom: 1px solid var(--lux-line);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+/* Full-Width Search Drawer */
+.lux-search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+}
+
+.lux-search-inner {
+  width: min(860px, 100%);
+}
+
+.lux-search-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.lux-overlay-close {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid var(--lux-line);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lux-overlay-close:hover {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+}
+
+.lux-search-form {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--lux-obsidian);
+  padding-bottom: 12px;
+  gap: 16px;
+}
+
+.lux-search-form input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3.6vw, 44px);
+  color: var(--lux-ink);
+  outline: none;
+}
+
+.lux-search-form button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.lux-search-suggestions {
+  margin-top: 28px;
+}
+
+.lux-search-suggestions > span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--lux-muted);
+  margin-bottom: 14px;
+}
+
+.lux-search-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lux-search-tags button {
+  padding: 8px 16px;
+  border: 1px solid var(--lux-line);
+  background: transparent;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lux-search-tags button:hover {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+}
+
+/* Full-Screen ZARA-Style Editorial Navigation Overlay */
+.lux-fullscreen-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  overflow-y: auto;
+  padding: 108px clamp(24px, 6vw, 88px) 48px;
+}
+
+.lux-menu-grid {
+  width: min(100%, 1400px);
+  min-height: calc(100vh - 160px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(32px, 5vw, 84px);
+  align-items: center;
+}
+
+.lux-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--lux-line-light);
+}
+
+.lux-menu-list li {
+  border-bottom: 1px solid var(--lux-line-light);
+}
+
+.lux-menu-big-link {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  padding: clamp(14px, 2vw, 22px) 0;
+  color: var(--lux-white);
+  transition: padding-left 0.35s var(--lux-ease), opacity 0.25s ease;
+}
+
+.lux-menu-big-link:hover {
+  padding-left: 16px;
+}
+
+.lux-menu-num {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.lux-menu-label {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 4.4vw, 58px);
+  font-weight: 300;
+  line-height: 1.04;
+  flex: 1;
+}
+
+.lux-menu-arrow {
+  opacity: 0.45;
+  transition: transform 0.3s var(--lux-ease), opacity 0.25s ease;
+}
+
+.lux-menu-big-link:hover .lux-menu-arrow {
+  opacity: 1;
+  transform: translate(4px, -4px);
+}
+
+.lux-menu-secondary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  margin-top: 28px;
+}
+
+.lux-menu-secondary-links a {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.2s ease;
+}
+
+.lux-menu-secondary-links a:hover {
+  color: var(--lux-white);
+}
+
+.lux-menu-preferences {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--lux-line-light);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+}
+
+.lux-menu-layout-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lux-menu-layout-switch > span {
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.lux-menu-layout-switch > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lux-menu-layout-switch button,
+.lux-menu-audio-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lux-menu-layout-switch button.active,
+.lux-menu-layout-switch button:hover,
+.lux-menu-audio-toggle:hover {
+  background: var(--lux-white);
+  color: var(--lux-obsidian);
+  border-color: var(--lux-white);
+}
+
+.lux-menu-preview-frame {
+  aspect-ratio: 3 / 4;
+  max-height: 62vh;
+  overflow: hidden;
+  background: #181818;
+}
+
+.lux-menu-preview-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lux-menu-preview-caption {
+  margin-top: 14px;
+}
+
+.lux-menu-preview-caption span {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.lux-menu-preview-caption p {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Navbar Left/Bottom mode compatibility */
+html[data-navbar-position="left"] .site-header.lux-header {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 220px;
+  border-bottom: 0;
+  border-right: 1px solid var(--lux-line);
+}
+html[data-navbar-position="left"] .lux-nav-shell {
+  height: 100%;
+  width: 100%;
+  padding: 28px 20px;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+}
+html[data-navbar-position="left"] .lux-nav-left,
+html[data-navbar-position="left"] .lux-desktop-nav {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+html[data-navbar-position="left"] .lux-brand-mark {
+  grid-row: 1;
+  justify-self: start;
+}
+html[data-navbar-position="left"] .lux-nav-actions {
+  justify-self: start;
+  flex-wrap: wrap;
+}
+html[data-navbar-position="left"] .lux-action-text {
+  display: none;
+}
+
+/* ==========================================================================
+   CHAPTER 01: HERO IMAGE CINEMATIC SCALE FILM (65% -> 100% PINNED)
+   ========================================================================== */
+.lux-hero-film {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 640px;
+  background: var(--lux-alabaster);
+  overflow: hidden;
+}
+
+.lux-hero-gallery-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lux-hero-corner {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--lux-muted);
+}
+
+.lux-hero-corner.tl { top: 88px; left: clamp(20px, 3.5vw, 48px); }
+.lux-hero-corner.tr { top: 88px; right: clamp(20px, 3.5vw, 48px); }
+.lux-hero-corner.bl { bottom: 26px; left: clamp(20px, 3.5vw, 48px); }
+.lux-hero-corner.br { bottom: 26px; right: clamp(20px, 3.5vw, 48px); font-variant-numeric: tabular-nums; }
+
+.lux-hero-scale-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--lux-obsidian);
+  will-change: clip-path;
+}
+
+.lux-hero-scale-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 24%;
+  will-change: transform;
+}
+
+.lux-hero-scale-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 8, 8, 0.72) 0%,
+    rgba(8, 8, 8, 0.34) 50%,
+    rgba(8, 8, 8, 0.14) 100%
+  );
+  pointer-events: none;
+}
+
+.lux-hero-intro-layer,
+.lux-hero-expanded-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 clamp(28px, 12vw, 220px);
+  color: var(--lux-white);
+}
+
+.lux-hero-intro-title {
+  font-family: var(--font-serif);
+  font-size: clamp(44px, 6.2vw, 94px);
+  font-weight: 300;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--lux-white);
+  max-width: 11ch;
+}
+
+.lux-hero-intro-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.lux-hero-scroll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  cursor: pointer;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.lux-hero-expanded-layer {
+  align-items: center;
+  text-align: center;
+  padding: 0 clamp(24px, 6vw, 80px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lux-hero-expanded-layer a,
+.lux-hero-expanded-layer button {
+  pointer-events: auto;
+}
+
+.lux-hero-expanded-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(50px, 8.6vw, 136px);
+  font-weight: 300;
+  line-height: 0.94;
+  color: var(--lux-white);
+  will-change: transform, letter-spacing;
+}
+
+.lux-hero-expanded-sub {
+  max-width: 520px;
+  margin: 22px auto 32px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.lux-hero-expanded-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.lux-hero-rail-meter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  z-index: 6;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.lux-hero-rail-meter span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--lux-white);
+  transform-origin: left;
+}
+
+/* ==========================================================================
+   HOUSE PILLARS, MOOD BAR & PREVIEW NOTICE
+   ========================================================================== */
+.lux-pillars-strip {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--lux-line);
+  background: var(--lux-white);
+}
+
+.lux-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding-bottom: 32px;
+}
+
+.lux-pillars-grid > div {
+  padding-left: 20px;
+  border-left: 1px solid var(--lux-line);
+}
+
+.lux-pillars-grid span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--lux-muted);
+  margin-bottom: 8px;
+}
+
+.lux-pillars-grid strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.lux-pillars-grid p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--lux-muted);
+}
+
+.lux-mood-bar {
+  padding: 22px 0 8px;
+  border-top: 1px solid var(--lux-line);
+}
+
+.lux-mood-bar.compact {
+  border-top: 0;
+  padding: 0 0 24px;
+}
+
+.lux-mood-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.lux-mood-sub {
+  margin: -8px 0 0;
+  font-size: 12.5px;
+  color: var(--lux-muted);
+}
+
+.lux-mood-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lux-mood-audio,
+.lux-mood-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border: 1px solid var(--lux-line);
+  background: transparent;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lux-mood-audio.playing,
+.lux-mood-audio:hover,
+.lux-mood-reset:hover {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  border-color: var(--lux-obsidian);
+}
+
+.lux-mood-vol {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lux-mood-vol input {
+  width: 72px;
+  accent-color: var(--lux-obsidian);
+}
+
+.lux-mood-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lux-mood-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border: 1px solid var(--lux-line);
+  background: var(--lux-white);
+  color: var(--lux-ink);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.lux-mood-tab:hover,
+.lux-mood-tab.active {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  border-color: var(--lux-obsidian);
+}
+
+.lux-demo-notice {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--lux-line);
+  background: var(--lux-alabaster);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 12px;
+  color: var(--lux-muted);
+}
+
+.lux-demo-notice strong {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--lux-ink);
+}
+
+.lux-demo-notice.compact {
+  margin: 0 0 18px;
+}
+
+/* ==========================================================================
+   CHAPTER 02: 6-STAGE PINNED CINEMATIC STORYTELLING SECTION
+   ========================================================================== */
+.lux-story-section {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 660px;
+  background: var(--lux-alabaster);
+  overflow: hidden;
+}
+
+.lux-story-backdrop-label {
+  position: absolute;
+  top: 28px;
+  left: clamp(20px, 4vw, 52px);
+  right: clamp(20px, 4vw, 52px);
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--lux-muted);
+}
+
+.lux-story-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  will-change: transform, clip-path;
+}
+
+.lux-story-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.lux-story-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  will-change: transform;
+}
+
+.lux-story-layer.layer-two {
+  z-index: 3;
+}
+
+.lux-story-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.2) 0%, rgba(10, 10, 10, 0.62) 100%);
+}
+
+.lux-story-scrim.darker {
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.34) 0%, rgba(10, 10, 10, 0.72) 100%);
+}
+
+.lux-story-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: var(--lux-white);
+}
+
+.lux-story-copy h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(44px, 7.2vw, 112px);
+  font-weight: 300;
+  line-height: 0.94;
+  color: var(--lux-white);
+  will-change: transform, opacity, letter-spacing;
+}
+
+.lux-story-copy p {
+  max-width: 460px;
+  margin: 22px 0 28px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.lux-story-hud {
+  position: absolute;
+  left: clamp(20px, 4vw, 52px);
+  right: clamp(20px, 4vw, 52px);
+  bottom: 24px;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--lux-white);
+  mix-blend-mode: difference;
+}
+
+.lux-story-progress {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+}
+
+.lux-story-progress span {
+  display: block;
+  height: 100%;
+  background: var(--lux-white);
+  transform-origin: left;
+}
+
+/* ==========================================================================
+   CHAPTER 04: TYPOGRAPHY SCALING BEHIND LAYERED 3D PHOTOGRAPHY + WEBGL
+   ========================================================================== */
+.lux-typo-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 680px;
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+}
+
+.lux-webgl-canvas,
+.lux-webgl-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lux-webgl-fallback {
+  background: radial-gradient(circle at 35% 30%, #242321 0%, #0a0a0a 72%);
+}
+
+.lux-typo-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  z-index: 1;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+}
+
+.lux-typo-center-word {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lux-typo-center-word span {
+  font-family: var(--font-serif);
+  font-size: clamp(66px, 14vw, 220px);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+  will-change: transform, opacity, letter-spacing;
+}
+
+.lux-typo-depth-grid {
+  position: relative;
+  z-index: 3;
+  width: min(100% - 48px, 1360px);
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 0.8fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.lux-typo-float-card {
+  display: block;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.lux-typo-float-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 0.7s var(--lux-ease);
+}
+
+.lux-typo-float-card:hover img {
+  transform: scale(1.06);
+}
+
+.lux-typo-float-meta {
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.lux-typo-float-meta span {
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.lux-typo-float-meta strong {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--lux-white);
+}
+
+.lux-typo-narrative {
+  text-align: center;
+  background: rgba(10, 10, 10, 0.62);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: clamp(28px, 4vw, 44px);
+}
+
+.lux-typo-narrative h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 300;
+  line-height: 1.04;
+  color: var(--lux-white);
+}
+
+.lux-typo-narrative p {
+  margin: 18px 0 26px;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* ==========================================================================
+   CHAPTER 05: CORNERS-MERGE WOMEN & MEN DIPTYCH
+   ========================================================================== */
+.lux-merge-section {
+  padding: clamp(72px, 9vw, 136px) 0;
+  background: var(--lux-white);
+  overflow: hidden;
+}
+
+.lux-merge-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: clamp(18px, 3vw, 40px);
+  align-items: stretch;
+}
+
+.lux-merge-divider {
+  background: var(--lux-line-strong);
+  transform-origin: top;
+}
+
+.lux-merge-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--lux-stone);
+  will-change: transform, clip-path;
+}
+
+.lux-merge-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.lux-merge-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.9s var(--lux-ease);
+}
+
+.lux-merge-card:hover .lux-merge-media img {
+  transform: scale(1.07);
+}
+
+.lux-merge-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.04) 30%, rgba(10, 10, 10, 0.78) 100%);
+}
+
+.lux-merge-copy {
+  position: absolute;
+  left: clamp(22px, 3vw, 44px);
+  right: clamp(22px, 3vw, 44px);
+  bottom: clamp(22px, 3vw, 44px);
+  z-index: 2;
+  color: var(--lux-white);
+}
+
+.lux-merge-copy h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4.4vw, 62px);
+  font-weight: 300;
+  line-height: 0.96;
+  color: var(--lux-white);
+}
+
+.lux-merge-copy p {
+  margin: 12px 0 18px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 340px;
+}
+
+.lux-merge-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  padding-bottom: 4px;
+}
+
+/* ==========================================================================
+   CHAPTER 06: HORIZONTAL SCROLL + ACTIVE SLIDE SCALE RUNWAY
+   ========================================================================== */
+.lux-lookbook-section {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  min-height: 100svh;
+  padding: clamp(56px, 6vw, 88px) 0 clamp(44px, 5vw, 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.lux-lookbook-header {
+  width: min(100% - clamp(28px, 6vw, 96px), var(--lux-container));
+  margin: 0 auto 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.lux-lookbook-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 300;
+  line-height: 0.96;
+  color: var(--lux-white);
+}
+
+.lux-lookbook-status {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.lux-lookbook-active-tag {
+  text-align: right;
+}
+
+.lux-lookbook-active-tag span {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.lux-lookbook-active-tag strong {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.lux-lookbook-counter {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.lux-lookbook-progress {
+  width: 110px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.lux-lookbook-progress span {
+  display: block;
+  height: 100%;
+  background: var(--lux-white);
+  transform-origin: left;
+}
+
+.lux-lookbook-mobile-nav {
+  display: none;
+  gap: 8px;
+}
+
+.lux-lookbook-mobile-nav button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: var(--lux-white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lux-lookbook-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.lux-lookbook-track {
+  display: flex;
+  gap: clamp(20px, 3vw, 44px);
+  padding: 12px clamp(24px, 6vw, 88px);
+  width: max-content;
+  will-change: transform;
+}
+
+.lux-lookbook-slide {
+  flex: 0 0 clamp(300px, 36vw, 480px);
+  transition: transform 0.65s var(--lux-ease), opacity 0.55s ease;
+}
+
+.lux-lookbook-slide.is-focused {
+  transform: scale(1.03);
+  opacity: 1;
+}
+
+.lux-lookbook-slide.is-receded {
+  transform: scale(0.9);
+  opacity: 0.54;
+}
+
+.lux-lookbook-card {
+  display: block;
+  color: var(--lux-white);
+}
+
+.lux-lookbook-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  max-height: 54vh;
+  overflow: hidden;
+  background: #171717;
+}
+
+.lux-lookbook-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--lux-ease);
+}
+
+.lux-lookbook-card:hover .lux-lookbook-media img {
+  transform: scale(1.06);
+}
+
+.lux-lookbook-chapter {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 9px;
+  background: rgba(10, 10, 10, 0.78);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+}
+
+.lux-lookbook-caption {
+  padding-top: 16px;
+}
+
+.lux-lookbook-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.lux-lookbook-caption h3 {
+  margin: 8px 0 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 400;
+  color: var(--lux-white);
+}
+
+.lux-lookbook-caption p {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lux-lookbook-cta {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  padding-bottom: 3px;
+}
+
+/* ==========================================================================
+   LUXURY PRODUCT GRID & ARCHITECTURAL CARDS
+   ========================================================================== */
+.lux-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 44px) clamp(14px, 1.8vw, 24px);
+}
+
+.lux-product-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lux-product-card {
+  min-width: 0;
+}
+
+.lux-product-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--lux-stone);
+}
+
+.lux-product-tags {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.lux-tag {
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--lux-obsidian);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.lux-tag.dark {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+}
+
+.lux-tag.muted {
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--lux-muted);
+}
+
+.lux-product-img-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lux-img-primary,
+.lux-img-secondary {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  transition: transform 0.85s var(--lux-ease), opacity 0.55s ease;
+}
+
+.lux-img-secondary {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.lux-product-card:hover .lux-img-primary {
+  transform: scale(1.06);
+}
+
+.lux-product-card:hover .lux-img-secondary {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.lux-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  letter-spacing: 0.22em;
+  color: var(--lux-muted);
+  background: var(--lux-stone);
+}
+
+.lux-product-overlay-actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: linear-gradient(180deg, transparent, rgba(10, 10, 10, 0.45));
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.35s var(--lux-ease);
+}
+
+.lux-product-card:hover .lux-product-overlay-actions,
+.lux-product-card:focus-within .lux-product-overlay-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lux-quick-add {
+  flex: 1;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--lux-obsidian);
+  border: 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.lux-quick-add:hover {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+}
+
+.lux-quick-icons {
+  display: flex;
+  gap: 4px;
+}
+
+.lux-quick-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--lux-obsidian);
+  border: 0;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.lux-quick-icon:hover,
+.lux-quick-icon.active {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+}
+
+.lux-product-info {
+  padding-top: 14px;
+}
+
+.lux-product-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--lux-muted);
+  margin-bottom: 6px;
+}
+
+.lux-product-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.lux-product-title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--lux-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.lux-product-title:hover {
+  opacity: 0.65;
+}
+
+.lux-product-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.lux-price-current {
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.lux-price-original {
+  font-size: 11px;
+  color: var(--lux-muted);
+}
+
+.lux-skeleton-card {
+  display: grid;
+  gap: 12px;
+}
+
+.lux-skeleton-media {
+  aspect-ratio: 3 / 4;
+}
+
+.lux-skeleton-line {
+  height: 12px;
+}
+
+.lux-skeleton-line.short {
+  width: 50%;
+}
+
+/* ==========================================================================
+   CAPSULES, TRENDING TABS, PRIVILEGE CODES, TRY-ON SPOTLIGHT & NEWSLETTER
+   ========================================================================== */
+.lux-capsules-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lux-capsule-link {
+  display: block;
+}
+
+.lux-capsule-media {
+  aspect-ratio: 3 / 4;
+}
+
+.lux-capsule-copy {
+  padding-top: 14px;
+}
+
+.lux-capsule-copy span {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: var(--lux-muted);
+}
+
+.lux-capsule-copy h3 {
+  margin: 6px 0 4px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.lux-capsule-copy p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--lux-muted);
+}
+
+.lux-live-categories {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--lux-line);
+}
+
+.lux-category-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lux-category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 1px solid var(--lux-line);
+  background: var(--lux-white);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.lux-category-pill:hover {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+}
+
+.lux-category-pill small {
+  opacity: 0.55;
+}
+
+.lux-inline-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.lux-inline-tabs button {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 6px 0;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.25s ease;
+}
+
+.lux-inline-tabs button.active,
+.lux-inline-tabs button:hover {
+  color: var(--lux-ink);
+  border-bottom-color: var(--lux-ink);
+}
+
+.lux-privilege-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.lux-privilege-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 1px solid var(--lux-line);
+  background: var(--lux-alabaster);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.lux-privilege-card:hover {
+  border-color: var(--lux-obsidian);
+  background: var(--lux-white);
+}
+
+.lux-privilege-card span {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: var(--lux-muted);
+}
+
+.lux-privilege-card strong {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  letter-spacing: 0.08em;
+}
+
+.lux-privilege-card p {
+  margin: 0;
+  flex: 1;
+  font-size: 12px;
+  color: var(--lux-muted);
+}
+
+.lux-copy-state {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  color: var(--lux-ink) !important;
+}
+
+/* AI Virtual Try-On Editorial Spotlight */
+.lux-tryon-editorial {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  padding: clamp(72px, 9vw, 124px) 0;
+}
+
+.lux-tryon-editorial-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+
+.lux-tryon-editorial-copy p {
+  max-width: 480px;
+  margin: 22px 0 34px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.lux-tryon-editorial-media .lux-parallax-frame {
+  aspect-ratio: 4 / 5;
+}
+
+/* Newsletter Journal */
+.lux-newsletter-section {
+  padding: clamp(80px, 10vw, 148px) 0;
+  background: var(--lux-alabaster);
+  border-top: 1px solid var(--lux-line);
+}
+
+.lux-newsletter-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.lux-newsletter-title {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 4.8vw, 60px);
+  font-weight: 300;
+  line-height: 1.04;
+}
+
+.lux-newsletter-sub {
+  margin: 18px 0 36px;
+  font-size: 14px;
+  color: var(--lux-muted);
+}
+
+.lux-newsletter-form {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.lux-newsletter-form input {
+  flex: 1;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--lux-obsidian);
+  background: transparent;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  outline: none;
+}
+
+.lux-newsletter-confirmed {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border: 1px solid var(--lux-obsidian);
+  background: var(--lux-white);
+  font-size: 13px;
+}
+
+.lux-newsletter-confirmed button {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--lux-ink);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lux-newsletter-note {
+  display: block;
+  margin-top: 18px;
+  font-size: 11px;
+  color: var(--lux-muted);
+}
+
+/* ==========================================================================
+   OBSIDIAN LUXURY FOOTER
+   ========================================================================== */
+.lux-footer {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  padding: clamp(72px, 8vw, 112px) 0 36px;
+}
+
+.lux-footer-inner {
+  width: min(100% - clamp(28px, 6vw, 96px), var(--lux-container));
+  margin: 0 auto;
+}
+
+.lux-footer-top {
+  display: grid;
+  grid-template-columns: 1.15fr 1.85fr;
+  gap: clamp(40px, 6vw, 96px);
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--lux-line-light);
+}
+
+.lux-footer-wordmark {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  color: var(--lux-white);
+}
+
+.lux-footer-brand p {
+  max-width: 360px;
+  margin: 0 0 24px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.lux-footer-locale-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lux-locale-group {
+  display: inline-flex;
+  border: 1px solid var(--lux-line-light);
+}
+
+.lux-locale-group button,
+.lux-footer-sound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  border: 0;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lux-footer-sound-btn {
+  border: 1px solid var(--lux-line-light);
+}
+
+.lux-locale-group button.active,
+.lux-locale-group button:hover,
+.lux-footer-sound-btn.active,
+.lux-footer-sound-btn:hover {
+  background: var(--lux-white);
+  color: var(--lux-obsidian);
+}
+
+.lux-footer-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.lux-footer-col h3 {
+  margin: 0 0 18px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.lux-footer-col a {
+  display: block;
+  padding: 6px 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+  transition: color 0.2s ease, transform 0.25s var(--lux-ease);
+}
+
+.lux-footer-col a:hover {
+  color: var(--lux-white);
+  transform: translateX(4px);
+}
+
+.lux-footer-bottom {
+  padding-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.lux-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.lux-back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid var(--lux-line-light);
+  color: var(--lux-white);
+  padding: 9px 16px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.lux-back-to-top:hover {
+  background: var(--lux-white);
+  color: var(--lux-obsidian);
+}
+
+/* ==========================================================================
+   SHOP PAGE, INNER PAGES & FILTERS
+   ========================================================================== */
+.lux-shop-page,
+.lux-inner-page,
+.lux-pdp-page {
+  min-height: 75vh;
+  padding: clamp(40px, 5vw, 72px) 0 clamp(72px, 9vw, 120px);
+}
+
+.lux-shop-hero {
+  padding: 0 0 36px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--lux-line);
+}
+
+.lux-inner-heading {
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--lux-line);
+}
+
+.lux-inner-heading.compact {
+  margin-bottom: 24px;
+}
+
+.lux-shop-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 5.6vw, 74px);
+  font-weight: 300;
+  line-height: 0.98;
+}
+
+.lux-shop-lead {
+  max-width: 560px;
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--lux-muted);
+}
+
+.lux-shop-catbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.lux-shop-catbar button {
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid var(--lux-line);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lux-shop-catbar button.active,
+.lux-shop-catbar button:hover {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  border-color: var(--lux-obsidian);
+}
+
+.lux-shop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  margin-bottom: 28px;
+  border-top: 1px solid var(--lux-line);
+  border-bottom: 1px solid var(--lux-line);
+}
+
+.lux-shop-toolbar-left,
+.lux-shop-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lux-filter-toggle,
+.lux-clear-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  background: transparent;
+  border: 1px solid var(--lux-line);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+}
+
+.lux-filter-toggle.active {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+}
+
+.lux-shop-search,
+.lux-shop-sort {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--lux-line);
+  background: var(--lux-white);
+  font-size: 12px;
+  outline: none;
+}
+
+.lux-shop-search {
+  width: min(280px, 64vw);
+}
+
+.lux-shop-sort {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+}
+
+.lux-result-count {
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+}
+
+.lux-grid-switch {
+  display: inline-flex;
+  border: 1px solid var(--lux-line);
+}
+
+.lux-grid-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 10px;
+  background: transparent;
+  border: 0;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.lux-grid-switch button.active {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+}
+
+.lux-filter-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  align-items: end;
+  padding: 20px;
+  margin-bottom: 28px;
+  background: var(--lux-alabaster);
+  border: 1px solid var(--lux-line);
+}
+
+.lux-filter-panel label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+  margin-bottom: 6px;
+}
+
+.lux-filter-panel select,
+.lux-filter-panel input[type="number"] {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--lux-line);
+  background: var(--lux-white);
+}
+
+.lux-filter-checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin: 0 !important;
+  cursor: pointer;
+  color: var(--lux-ink) !important;
+}
+
+.lux-pagination {
+  margin-top: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.lux-pagination button {
+  min-height: 40px;
+  padding: 0 20px;
+  border: 1px solid var(--lux-line);
+  background: transparent;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+}
+
+.lux-pagination button:hover:not(:disabled) {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+}
+
+.lux-pagination button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.lux-pagination span {
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+}
+
+.lux-loading-state,
+.lux-empty-state {
+  padding: 72px 20px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--lux-muted);
+}
+
+.lux-empty-state p {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  letter-spacing: 0;
+  color: var(--lux-ink);
+  margin: 0 0 22px;
+}
+
+.lux-empty-state.compact {
+  padding: 36px 12px;
+}
+
+.lux-alert {
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border: 1px solid var(--lux-line);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lux-alert.compact {
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 12.5px;
+}
+
+.lux-alert.error {
+  border-color: #b91c1c;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.lux-alert.success {
+  border-color: var(--lux-obsidian);
+  background: var(--lux-alabaster);
+  color: var(--lux-ink);
+}
+
+/* ==========================================================================
+   PRODUCT DETAIL PAGE (STICKY EDITORIAL + 3D STAGE + SIZE ASSISTANT)
+   ========================================================================== */
+.lux-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+}
+
+.lux-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lux-breadcrumb a:hover {
+  color: var(--lux-ink);
+}
+
+.lux-pdp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+
+.lux-pdp-gallery {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.lux-pdp-gallery:not(:has(.lux-pdp-thumbs)) {
+  grid-template-columns: 1fr;
+}
+
+.lux-pdp-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lux-pdp-thumb {
+  padding: 0;
+  border: 1px solid transparent;
+  background: var(--lux-stone);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.lux-pdp-thumb.active,
+.lux-pdp-thumb:hover {
+  opacity: 1;
+  border-color: var(--lux-obsidian);
+}
+
+.lux-pdp-thumb img {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  object-fit: cover;
+}
+
+.lux-pdp-stage {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--lux-stone);
+  cursor: zoom-in;
+  transition: transform 0.25s ease-out;
+  user-select: none;
+}
+
+.lux-pdp-stage.zooming {
+  cursor: zoom-out;
+}
+
+.lux-pdp-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lux-pdp-stage-tools {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.lux-stage-hint,
+.lux-stage-expand {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--lux-obsidian);
+  border: 0;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+}
+
+.lux-stage-expand {
+  cursor: pointer;
+}
+
+.lux-pdp-info {
+  position: sticky;
+  top: 108px;
+}
+
+.lux-pdp-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.lux-pdp-sku {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+}
+
+.lux-pdp-title {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 400;
+  line-height: 1.04;
+}
+
+.lux-pdp-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 20px 0;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--lux-line);
+}
+
+.lux-pdp-price {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.lux-pdp-price-old {
+  font-size: 14px;
+  color: var(--lux-muted);
+}
+
+.lux-pdp-tax-note {
+  margin-left: auto;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--lux-muted);
+}
+
+.lux-pdp-desc {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.78;
+  color: var(--lux-muted);
+}
+
+.lux-pdp-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  margin-bottom: 24px;
+}
+
+.lux-pdp-variants {
+  margin-bottom: 22px;
+}
+
+.lux-variant-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+}
+
+.lux-size-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--lux-ink);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  padding: 2px 0;
+  cursor: pointer;
+}
+
+.lux-variant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+
+.lux-variant-box {
+  padding: 10px 8px;
+  border: 1px solid var(--lux-line);
+  background: var(--lux-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lux-variant-box strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lux-variant-box span {
+  font-size: 10px;
+  color: var(--lux-muted);
+}
+
+.lux-variant-box.active,
+.lux-variant-box:hover {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  border-color: var(--lux-obsidian);
+}
+
+.lux-variant-box.active span,
+.lux-variant-box:hover span {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.lux-size-assistant {
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.lux-size-assistant-inner {
+  padding: 18px;
+  border: 1px solid var(--lux-obsidian);
+  background: var(--lux-alabaster);
+}
+
+.lux-size-assistant-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+}
+
+.lux-size-assistant-head button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.lux-size-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.lux-size-inputs label span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--lux-muted);
+  margin-bottom: 4px;
+}
+
+.lux-size-inputs input,
+.lux-size-inputs select {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--lux-line);
+  background: var(--lux-white);
+  font-size: 12px;
+}
+
+.lux-size-result {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--lux-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.lux-size-result strong {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+}
+
+.lux-pdp-stock {
+  margin: 0 0 20px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+}
+
+.lux-pdp-cta-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.lux-pdp-secondary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lux-accordions {
+  margin-top: 28px;
+  border-top: 1px solid var(--lux-line);
+}
+
+.lux-accordion-item {
+  border-bottom: 1px solid var(--lux-line);
+}
+
+.lux-accordion-item button {
+  width: 100%;
+  padding: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+}
+
+.lux-accordion-item button svg.rotated {
+  transform: rotate(180deg);
+}
+
+.lux-accordion-item p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--lux-muted);
+}
+
+.lux-review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.lux-review-card {
+  padding: 24px;
+  border: 1px solid var(--lux-line);
+  background: var(--lux-alabaster);
+}
+
+.lux-review-stars {
+  margin: 0 0 10px;
+  font-size: 12px;
+}
+
+.lux-review-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.lux-review-card p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--lux-muted);
+  line-height: 1.65;
+}
+
+.lux-review-form {
+  padding: 28px;
+  border: 1px solid var(--lux-line);
+}
+
+.lux-review-form h3 {
+  margin: 0 0 16px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+.lux-rating-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.lux-rating-picker button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.lux-review-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.lux-review-inputs input {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--lux-line);
+}
+
+/* Fullscreen Lightbox */
+.lux-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: rgba(10, 10, 10, 0.96);
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.lux-lightbox img {
+  max-height: 86vh;
+  max-width: 90vw;
+  object-fit: contain;
+}
+
+.lux-lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+  color: var(--lux-white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lux-lightbox-nav {
+  position: absolute;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--lux-white);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.lux-lightbox-nav button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: transparent;
+  color: var(--lux-white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   QUICK VIEW MODAL & COMPARE DRAWER
+   ========================================================================== */
+.lux-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.lux-quickview-modal {
+  position: relative;
+  width: min(960px, 100%);
+  background: var(--lux-white);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.lux-quickview-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--lux-line);
+  background: var(--lux-white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lux-quickview-gallery {
+  background: var(--lux-stone);
+  display: flex;
+  flex-direction: column;
+}
+
+.lux-quickview-stage {
+  flex: 1;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.lux-quickview-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lux-quickview-thumbs {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  background: var(--lux-alabaster);
+}
+
+.lux-quickview-thumbs button {
+  width: 54px;
+  padding: 0;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.lux-quickview-thumbs button.active {
+  border-color: var(--lux-obsidian);
+}
+
+.lux-quickview-thumbs img {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  object-fit: cover;
+}
+
+.lux-quickview-info {
+  padding: clamp(24px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lux-quickview-info h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 400;
+}
+
+.lux-quickview-price {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin: 14px 0 18px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.lux-quickview-price del {
+  font-size: 13px;
+  color: var(--lux-muted);
+}
+
+.lux-quickview-desc {
+  margin: 0 0 22px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--lux-muted);
+}
+
+.lux-quickview-sizes span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+  margin-bottom: 8px;
+}
+
+.lux-quickview-sizes > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.lux-quickview-sizes button {
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--lux-line);
+  background: transparent;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.lux-quickview-sizes button.active {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  border-color: var(--lux-obsidian);
+}
+
+.lux-quickview-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.lux-quickview-actions > * {
+  flex: 1;
+}
+
+.lux-quickview-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lux-line);
+}
+
+.lux-quickview-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Compare Tray & Modal */
+.lux-compare-tray {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 82;
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: calc(100vw - 170px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+}
+
+.lux-compare-tray-items {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.lux-compare-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+
+.lux-compare-chips {
+  display: flex;
+  gap: 8px;
+}
+
+.lux-compare-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.lux-compare-chip img {
+  width: 22px;
+  height: 28px;
+  object-fit: cover;
+}
+
+.lux-compare-chip button {
+  background: transparent;
+  border: 0;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.lux-compare-tray-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.lux-compare-open,
+.lux-compare-clear {
+  padding: 8px 14px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lux-compare-open {
+  background: var(--lux-white);
+  color: var(--lux-obsidian);
+  border: 0;
+}
+
+.lux-compare-clear {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.lux-compare-modal {
+  width: min(1040px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--lux-white);
+  padding: clamp(24px, 4vw, 44px);
+}
+
+.lux-compare-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--lux-line);
+}
+
+.lux-compare-modal-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 400;
+}
+
+.lux-compare-grid {
+  display: grid;
+  gap: 24px;
+  overflow-x: auto;
+}
+
+.lux-compare-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.lux-compare-img {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--lux-stone);
+  margin-bottom: 14px;
+}
+
+.lux-compare-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lux-compare-img button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  background: var(--lux-white);
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lux-compare-col h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.lux-compare-price {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.lux-compare-specs {
+  margin: 0 0 14px;
+  border-top: 1px solid var(--lux-line);
+}
+
+.lux-compare-specs > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--lux-line);
+  font-size: 12px;
+}
+
+.lux-compare-specs dt {
+  color: var(--lux-muted);
+}
+
+.lux-compare-specs dd {
+  margin: 0;
+}
+
+.lux-compare-desc {
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--lux-muted);
+  flex: 1;
+}
+
+.lux-compare-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.lux-compare-actions > * {
+  flex: 1;
+}
+
+/* ==========================================================================
+   CART, CHECKOUT, AUTH SPLIT-SCREEN, PROFILE, ORDERS, SUPPORT & TRY-ON
+   ========================================================================== */
+.lux-cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.lux-cart-list {
+  border-top: 1px solid var(--lux-line);
+}
+
+.lux-cart-line {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--lux-line);
+}
+
+.lux-cart-thumb {
+  aspect-ratio: 3 / 4;
+  background: var(--lux-stone);
+  overflow: hidden;
+}
+
+.lux-cart-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lux-cart-item-info h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.lux-cart-item-price {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--lux-muted);
+}
+
+.lux-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--lux-line);
+}
+
+.lux-qty-stepper button {
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lux-qty-stepper span {
+  min-width: 34px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.lux-cart-remove {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--lux-line);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lux-cart-remove:hover {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+}
+
+.lux-cart-summary {
+  position: sticky;
+  top: 108px;
+  padding: 28px;
+  border: 1px solid var(--lux-line);
+  background: var(--lux-alabaster);
+}
+
+.lux-cart-summary h2 {
+  margin: 0 0 22px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.lux-coupon-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.lux-coupon-input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--lux-line);
+  background: var(--lux-white);
+}
+
+.lux-coupon-input input {
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  outline: none;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.lux-coupon-row button {
+  padding: 0 16px;
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  border: 0;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+}
+
+.lux-summary-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--lux-muted);
+}
+
+.lux-summary-line.total {
+  margin: 12px 0 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lux-line-strong);
+  color: var(--lux-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lux-checkout-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--lux-line);
+}
+
+.lux-checkout-form h3 {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+}
+
+.lux-checkout-form label {
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--lux-muted);
+}
+
+.lux-checkout-form input,
+.lux-checkout-form select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--lux-line);
+  background: var(--lux-white);
+  font-size: 13px;
+}
+
+.lux-checkout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.lux-checkout-note {
+  margin: 4px 0;
+  font-size: 11px;
+  color: var(--lux-muted);
+}
+
+.lux-summary-orders-link {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Split-Screen Editorial Auth Pages */
+.lux-auth-split {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: var(--lux-white);
+}
+
+.lux-auth-visual {
+  position: relative;
+  overflow: hidden;
+  background: var(--lux-obsidian);
+}
+
+.lux-auth-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.lux-auth-visual-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.35), rgba(10, 10, 10, 0.78));
+}
+
+.lux-auth-visual-copy {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 40px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--lux-white);
+}
+
+.lux-auth-brand-light {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  letter-spacing: 0.22em;
+  color: var(--lux-white);
+}
+
+.lux-auth-visual-copy p {
+  max-width: 400px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.lux-auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px clamp(24px, 6vw, 72px);
+}
+
+.lux-auth-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lux-auth-brand-mobile {
+  display: none;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  letter-spacing: 0.2em;
+}
+
+.lux-auth-back {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+}
+
+.lux-auth-box {
+  width: min(440px, 100%);
+  margin: 40px auto;
+}
+
+.lux-auth-title {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.02;
+}
+
+.lux-auth-sub {
+  margin: 12px 0 32px;
+  font-size: 13.5px;
+  color: var(--lux-muted);
+}
+
+.lux-auth-form {
+  display: grid;
+  gap: 20px;
+}
+
+.lux-field label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+  margin-bottom: 8px;
+}
+
+.lux-field input,
+.lux-field select,
+.lux-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--lux-line-strong);
+  background: transparent;
+  font-size: 14px;
+  color: var(--lux-ink);
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.lux-field textarea {
+  padding: 10px;
+  border: 1px solid var(--lux-line-strong);
+}
+
+.lux-field input:focus,
+.lux-field select:focus,
+.lux-field textarea:focus {
+  border-color: var(--lux-obsidian);
+}
+
+.lux-password-wrap {
+  position: relative;
+}
+
+.lux-password-wrap input {
+  padding-right: 36px;
+}
+
+.lux-password-wrap button {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--lux-muted);
+}
+
+.lux-auth-meta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -8px;
+}
+
+.lux-auth-meta a {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--lux-muted);
+}
+
+.lux-auth-switch {
+  margin: 26px 0 0;
+  font-size: 12.5px;
+  color: var(--lux-muted);
+}
+
+.lux-auth-switch a {
+  color: var(--lux-ink);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  border-bottom: 1px solid var(--lux-ink);
+  margin-left: 6px;
+}
+
+.lux-auth-foot {
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: var(--lux-muted);
+}
+
+/* Profile Layout */
+.lux-profile-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.lux-profile-sidebar {
+  border: 1px solid var(--lux-line);
+  background: var(--lux-alabaster);
+  padding: 28px 24px;
+}
+
+.lux-profile-greet {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--lux-line);
+}
+
+.lux-profile-greet h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.lux-profile-greet small {
+  color: var(--lux-muted);
+  font-size: 12px;
+}
+
+.lux-profile-nav {
+  display: grid;
+  gap: 4px;
+}
+
+.lux-profile-nav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 12px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.2s ease;
+}
+
+.lux-profile-nav a.active,
+.lux-profile-nav a:hover {
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+}
+
+.lux-profile-danger {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--lux-line);
+  display: grid;
+  gap: 12px;
+}
+
+.lux-profile-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  color: #991b1b;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.lux-profile-dl {
+  margin: 0 0 40px;
+  border-top: 1px solid var(--lux-line);
+}
+
+.lux-profile-dl > div {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--lux-line);
+}
+
+.lux-profile-dl dt {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--lux-muted);
+}
+
+.lux-profile-dl dd {
+  margin: 0;
+  font-size: 14px;
+}
+
+.lux-profile-password-form {
+  max-width: 460px;
+  display: grid;
+  gap: 20px;
+}
+
+.lux-profile-password-form h2 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+/* Support, Orders, Invoice, Try-On & Chatbot Luxury Polish */
+.lux-support-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.lux-support-card,
+.lux-order-card,
+.lux-tryon-panel,
+.lux-invoice-doc,
+.lux-return-modal {
+  border-radius: 0 !important;
+  border: 1px solid var(--lux-line) !important;
+  background: var(--lux-white);
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.lux-support-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.lux-return-modal {
+  width: min(500px, 100%);
+}
+
+.lux-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.lux-chatbot-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: var(--lux-obsidian);
+  color: var(--lux-white);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+}
+
+.lux-chatbot-window {
+  border-radius: 0 !important;
+  border: 1px solid var(--lux-line-strong) !important;
+}
+
+.lux-lookbook-card:hover .lux-lookbook-arrow {
+  transform: translate(4px, -4px);
+}
+
+.lux-lookbook-arrow {
+  transition: transform 0.3s var(--lux-ease);
+}
+
+.lux-capsule-card {
+  min-width: 0;
+}
+
+.lux-page-transition {
+  min-height: 100vh;
+}
+
+.lux-notif-dropdown {
+  border-radius: 0 !important;
+  border: 1px solid var(--lux-line-strong) !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.14) !important;
+}
+
+.lux-chatbot-header {
+  background: var(--lux-obsidian) !important;
+  color: var(--lux-white) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.lux-chatbot-header small {
+  color: rgba(255, 255, 255, 0.62) !important;
+}
+
+.lux-chatbot-header .chatbot-avatar {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-radius: 0 !important;
+}
+
+.lux-chatbot-header .chatbot-close {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: var(--lux-white) !important;
+  border-radius: 0 !important;
+}
+
+.lux-ticket-item {
+  border-radius: 0 !important;
+  border: 1px solid var(--lux-line) !important;
+}
+
+.lux-profile-admin-link {
+  margin-top: 8px;
+  border-top: 1px solid var(--lux-line);
+  padding-top: 14px !important;
+}
+
+html[data-navbar-position="bottom"] .site-header.lux-header {
+  position: fixed;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-bottom: 0;
+  border-top: 1px solid var(--lux-line);
+}
+
+html[data-navbar-position="bottom"] .lux-announcement {
+  display: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN — TABLET & MOBILE OPTIMIZATIONS
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .lux-desktop-nav {
+    display: none;
+  }
+  .lux-chapter-hud {
+    display: none;
+  }
+  .lux-capsules-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  /* Mobile/Tablet transparent hero header gets crisp light ink over subtle top vignette */
+  .site-header.lux-header.is-hero-overlay {
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.58) 0%, rgba(10, 10, 10, 0) 100%);
+    color: var(--lux-white);
+  }
+
+  /* Hero mobile/tablet art direction: crisp full-bleed editorial immediately readable */
+  .lux-hero-film {
+    height: 92svh;
+    min-height: 580px;
+  }
+  .lux-hero-scale-shade {
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.34) 0%, rgba(10, 10, 10, 0.2) 45%, rgba(10, 10, 10, 0.78) 100%);
+  }
+  .lux-hero-corner {
+    display: none;
+  }
+  .lux-hero-intro-layer {
+    padding: 0 24px;
+    justify-content: flex-end;
+    padding-bottom: 64px;
+  }
+  .lux-hero-expanded-layer {
+    display: none;
+  }
+
+  /* Cinematic Story becomes sleek stacked dual editorial showcase on tablet/mobile */
+  .lux-story-section {
+    height: auto;
+    min-height: 0;
+    padding: 40px 0;
+  }
+  .lux-story-backdrop-label,
+  .lux-story-hud {
+    display: none;
+  }
+  .lux-story-shell {
+    width: min(100% - 32px, 900px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .lux-story-layer {
+    position: relative;
+    aspect-ratio: 3 / 4;
+  }
+  .lux-story-copy h2 {
+    font-size: clamp(28px, 4.5vw, 42px);
+  }
+  .lux-story-copy p {
+    font-size: 12.5px;
+    margin: 12px 0 18px;
+  }
+
+  /* Typography Scale Chapter tablet/mobile layout */
+  .lux-typo-stage {
+    height: auto;
+    min-height: 0;
+    padding: 72px 0;
+  }
+  .lux-typo-depth-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .lux-typo-float-card {
+    max-width: 420px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Horizontal Lookbook becomes silky touch-scrollable snap gallery on tablet/mobile */
+  .lux-lookbook-section {
+    min-height: 0;
+  }
+  .lux-lookbook-mobile-nav {
+    display: inline-flex;
+  }
+  .lux-lookbook-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .lux-lookbook-track {
+    padding: 8px 24px 20px;
+  }
+  .lux-lookbook-slide,
+  .lux-lookbook-slide.is-receded,
+  .lux-lookbook-slide.is-focused {
+    flex: 0 0 min(78vw, 380px);
+    transform: none;
+    opacity: 1;
+    scroll-snap-align: start;
+  }
+
+  .lux-product-grid,
+  .lux-product-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lux-pdp-layout,
+  .lux-cart-layout,
+  .lux-tryon-editorial-grid,
+  .lux-auth-split,
+  .lux-profile-layout,
+  .lux-support-grid {
+    grid-template-columns: 1fr;
+  }
+  .lux-pdp-info,
+  .lux-cart-summary {
+    position: static;
+  }
+  .lux-auth-visual {
+    display: none;
+  }
+  .lux-auth-brand-mobile {
+    display: inline-block;
+  }
+  .lux-menu-grid {
+    grid-template-columns: 1fr;
+  }
+  .lux-menu-preview {
+    display: none;
+  }
+  .lux-footer-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .lux-action-text,
+  .lux-hamburger-label,
+  .lux-hide-xs,
+  .lux-grid-switch {
+    display: none;
+  }
+  .lux-nav-actions {
+    gap: 12px;
+  }
+  .lux-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .lux-story-shell,
+  .lux-merge-grid {
+    grid-template-columns: 1fr;
+  }
+  .lux-merge-divider {
+    display: none;
+  }
+  .lux-product-grid,
+  .lux-product-grid.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+  .lux-product-overlay-actions {
+    opacity: 1;
+    transform: none;
+    padding: 6px;
+  }
+  .lux-quick-add span {
+    display: none;
+  }
+  .lux-quick-add {
+    flex: 0 0 34px;
+    padding: 0;
+  }
+  .lux-quick-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .lux-product-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .lux-capsules-grid,
+  .lux-footer-columns,
+  .lux-quickview-modal,
+  .lux-review-inputs,
+  .lux-checkout-grid {
+    grid-template-columns: 1fr;
+  }
+  .lux-pdp-gallery {
+    grid-template-columns: 1fr;
+  }
+  .lux-pdp-thumbs {
+    flex-direction: row;
+    order: 2;
+    overflow-x: auto;
+  }
+  .lux-pdp-thumb {
+    flex: 0 0 64px;
+  }
+  .lux-newsletter-form {
+    flex-direction: column;
+  }
+  .lux-cart-line {
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    gap: 14px;
+  }
+  .lux-profile-dl > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .lux-compare-tray {
+    left: 12px;
+    right: 12px;
+    bottom: 74px;
+    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .lux-cursor-layer,
+  .lux-preloader {
+    display: none !important;
+  }
+  .lux-hero-scale-frame {
+    clip-path: none !important;
+  }
+  .lux-hero-expanded-layer {
+    display: none !important;
+  }
+}

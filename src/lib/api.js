@@ -5,7 +5,7 @@ export const API_BASE_URL =
 
 export const imageUrl = (filename) => {
   if (typeof filename !== "string" || !filename.trim()) return "";
-  if (/^https?:\/\//i.test(filename)) return filename;
+  if (/^(https?:|data:|blob:)/i.test(filename) || filename.startsWith("/")) return filename;
   return `${API_BASE_URL}/images/${encodeURIComponent(filename)}`;
 };
 

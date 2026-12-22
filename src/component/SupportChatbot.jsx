@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Headphones,
-  MessageCircle,
+  MessageSquare,
   Send,
   Sparkles,
   X,
@@ -18,7 +18,11 @@ import {
 } from "../store/adminApi";
 
 const money = (v) =>
-  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(v ?? 0);
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(v ?? 0);
 
 const SupportChatbot = () => {
   const { data: configData } = useGetChatbotConfigQuery();
@@ -34,8 +38,15 @@ const SupportChatbot = () => {
   const scrollRef = useRef(null);
 
   useEffect(() => {
-    if (config?.welcomeMessage && messages.length === 0) {
-      setMessages([{ role: "assistant", content: config.welcomeMessage }]);
+    if (messages.length === 0) {
+      setMessages([
+        {
+          role: "assistant",
+          content:
+            config?.welcomeMessage ||
+            "Welcome to SANDY Atelier Concierge. Ask about sizing, seasonal silhouettes, delivery, or your orders.",
+        },
+      ]);
     }
   }, [config, messages.length]);
 
@@ -71,30 +82,30 @@ const SupportChatbot = () => {
       ]);
     } catch (err) {
       setErrorMsg(
-        err?.data?.message || "The AI Concierge is temporarily unavailable. You can reach Human Support below."
+        err?.data?.message || "The Atelier Concierge is currently offline. Reach Client Services below."
       );
     }
   };
 
   const handleEscalate = async () => {
     if (!user) {
-      toast("Sign in to open a live support ticket", { icon: "🔒" });
+      toast("Sign in to open a private client service ticket");
       return;
     }
     const transcript = messages
-      .map((m) => `${m.role === "user" ? "Customer" : "Concierge"}: ${m.content}`)
+      .map((m) => `${m.role === "user" ? "Client" : "Concierge"}: ${m.content}`)
       .join("\n");
     try {
       const res = await escalate({
-        subject: "Escalation from AI Store Concierge",
+        subject: "Escalation from Atelier Concierge",
         transcript,
       }).unwrap();
-      toast.success(`Ticket ${res.ticket?.ticketNumber || ""} created! Human support will reply shortly.`);
+      toast.success(`Ticket ${res.ticket?.ticketNumber || ""} created.`);
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          content: `I've connected you to our human support team (Ticket ${res.ticket?.ticketNumber || ""}). You can follow replies anytime on your Support page.`,
+          content: `Connected to our client advisors (Ticket ${res.ticket?.ticketNumber || ""}). Follow updates anytime in Client Concierge.`,
         },
       ]);
     } catch (err) {
@@ -103,28 +114,28 @@ const SupportChatbot = () => {
   };
 
   return (
-    <div className="chatbot-root">
+    <div className="chatbot-root lux-chatbot-root">
       <AnimatePresence>
         {open && (
           <motion.section
-            className="chatbot-window"
+            className="chatbot-window lux-chatbot-window"
             role="dialog"
-            aria-label={config?.botName || "AI Store Concierge"}
-            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            aria-label={config?.botName || "SANDY Atelier Concierge"}
+            initial={{ opacity: 0, y: 18, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 14, scale: 0.96 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
+            exit={{ opacity: 0, y: 12, scale: 0.97 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
           >
-            <header className="chatbot-header">
+            <header className="chatbot-header lux-chatbot-header">
               <div className="chatbot-header-id">
-                <span className="chatbot-avatar"><Sparkles size={15} /></span>
+                <span className="chatbot-avatar"><Sparkles size={14} strokeWidth={1.5} /></span>
                 <div>
-                  <strong>{config?.botName || "Sandy Concierge"}</strong>
-                  <small>AI Shopping &amp; Order Assistant</small>
+                  <strong>{config?.botName || "SANDY CONCIERGE"}</strong>
+                  <small>Private Styling &amp; Client Advisor</small>
                 </div>
               </div>
-              <button type="button" className="chatbot-close" onClick={() => setOpen(false)} aria-label="Close chat">
-                <X size={17} />
+              <button type="button" className="chatbot-close" onClick={() => setOpen(false)} aria-label="Close concierge">
+                <X size={16} strokeWidth={1.5} />
               </button>
             </header>
 
@@ -151,8 +162,13 @@ const SupportChatbot = () => {
                     </div>
                   )}
                   {msg.suggestHumanSupport && (
-                    <button type="button" className="chatbot-escalate-inline" onClick={handleEscalate} disabled={escalating}>
-                      <Headphones size={13} /> Connect to Human Support
+                    <button
+                      type="button"
+                      className="chatbot-escalate-inline"
+                      onClick={handleEscalate}
+                      disabled={escalating}
+                    >
+                      <Headphones size={12} /> Connect to Advisor
                     </button>
                   )}
                 </div>
@@ -170,10 +186,10 @@ const SupportChatbot = () => {
                   <div className="chatbot-error-actions">
                     {user ? (
                       <button type="button" onClick={handleEscalate} disabled={escalating}>
-                        <Headphones size={13} /> Escalate to Human Support
+                        <Headphones size={12} /> Contact Client Services
                       </button>
                     ) : (
-                      <Link to="/support" onClick={() => setOpen(false)}>Open Support Page</Link>
+                      <Link to="/support" onClick={() => setOpen(false)}>Open Client Services</Link>
                     )}
                   </div>
                 </div>
@@ -200,22 +216,22 @@ const SupportChatbot = () => {
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about products, orders, shipping…"
-                aria-label="Message AI Concierge"
+                placeholder="Inquire about styling, sizing or orders…"
+                aria-label="Message Atelier Concierge"
               />
               <button type="submit" disabled={thinking || !input.trim()} aria-label="Send message">
-                <Send size={15} />
+                <Send size={14} strokeWidth={1.5} />
               </button>
             </form>
 
             <footer className="chatbot-footer">
-              <span>Need a person?</span>
+              <span>Private Client Services</span>
               {user ? (
                 <button type="button" onClick={handleEscalate} disabled={escalating}>
-                  <Headphones size={12} /> {escalating ? "Connecting…" : "Human Support"}
+                  <Headphones size={12} /> {escalating ? "Connecting…" : "Speak with Advisor"}
                 </button>
               ) : (
-                <Link to="/support" onClick={() => setOpen(false)}>Visit Help Center</Link>
+                <Link to="/support" onClick={() => setOpen(false)}>Help Center</Link>
               )}
             </footer>
           </motion.section>
@@ -224,14 +240,14 @@ const SupportChatbot = () => {
 
       <motion.button
         type="button"
-        className="chatbot-fab"
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.96 }}
+        className="lux-chatbot-fab"
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.97 }}
         onClick={() => setOpen((o) => !o)}
-        aria-label={open ? "Close AI Concierge" : "Open AI Concierge"}
+        aria-label={open ? "Close Concierge" : "Open Atelier Concierge"}
       >
-        {open ? <X size={20} /> : <MessageCircle size={20} />}
-        <span>{open ? "Close" : "Concierge"}</span>
+        {open ? <X size={16} strokeWidth={1.5} /> : <MessageSquare size={16} strokeWidth={1.5} />}
+        <span>{open ? "CLOSE" : "CONCIERGE"}</span>
       </motion.button>
     </div>
   );

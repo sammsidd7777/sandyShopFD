@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDownRight,
@@ -317,7 +318,7 @@ const AdminDashboard = () => {
                 {showProfile && (
                   <motion.div className="dashboard-popover profile-popover" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 7 }}>
                     <strong>{user?.email || "Signed in"}</strong>
-                    <a href="/userdetail">Account &amp; password <ArrowRight size={14} /></a>
+                    <Link to="/userdetail">Account &amp; password <ArrowRight size={14} /></Link>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -345,6 +346,33 @@ const AdminDashboard = () => {
               {metricCards.map((card, index) => <MetricCard key={card.label} {...card} delay={index * 0.05} />)}
             </section>
 
+            <nav className="admin-quick-strip" aria-label="Quick admin actions">
+              <Link to="/admin/add/product" className="admin-quick-card">
+                <span>01 / CATALOG</span>
+                <strong>Add Product</strong>
+              </Link>
+              <Link to="/admin/orders" className="admin-quick-card">
+                <span>02 / FULFILLMENT</span>
+                <strong>Orders</strong>
+              </Link>
+              <Link to="/admin/inventory" className="admin-quick-card">
+                <span>03 / STOCK</span>
+                <strong>Inventory</strong>
+              </Link>
+              <Link to="/admin/analytics" className="admin-quick-card">
+                <span>04 / INSIGHTS</span>
+                <strong>Analytics</strong>
+              </Link>
+              <Link to="/try-on" className="admin-quick-card">
+                <span>05 / STUDIO</span>
+                <strong>AI Try-On</strong>
+              </Link>
+              <Link to="/admin/settings" className="admin-quick-card">
+                <span>06 / HOUSE</span>
+                <strong>Settings</strong>
+              </Link>
+            </nav>
+
             <div className="dashboard-main-grid">
               <SalesChart dashboard={dashboard} />
               <StatusDistribution dashboard={dashboard} />
@@ -355,7 +383,7 @@ const AdminDashboard = () => {
                 title="Recent orders"
                 subtitle="Latest activity across live and demo orders"
                 id="recent-orders"
-                action={<a className="panel-link" href="/admin/panel#recent-orders">View all <ArrowRight size={14} /></a>}
+                action={<Link className="panel-link" to="/admin/orders">View all <ArrowRight size={14} /></Link>}
                 className="orders-panel"
               >
                 {visibleOrders.length === 0 ? <EmptyState>{search ? "No matching orders found." : "No orders have been placed yet."}</EmptyState> : (

@@ -2,10 +2,10 @@
 
 export default function DemoModeNotice({ compact = false }) {
   return (
-    <aside className={`demo-mode-notice${compact ? " compact" : ""}`} role="status">
-      <strong>Demo preview</strong>
+    <aside className={`lux-demo-notice${compact ? " compact" : ""}`} role="status">
+      <strong>LOOKBOOK PREVIEW</strong>
       <span>
-        Sample products are shown because the catalog is empty or unavailable. Cart and wishlist need a live backend.
+        Displaying curated studio archive pieces while the live inventory API is offline. Connect the backend to enable bag &amp; wishlist checkout.
       </span>
     </aside>
   );

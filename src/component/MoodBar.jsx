@@ -38,37 +38,31 @@ const MoodBar = ({ compact = false }) => {
   if (!moods.length) return null;
 
   return (
-    <section className={`mood-bar${compact ? " compact" : ""}`} aria-label="Shop by Mood">
-      <div className="mood-bar-header">
+    <section className={`lux-mood-bar${compact ? " compact" : ""}`} aria-label="Curate by Atmosphere">
+      <div className="lux-mood-head">
         <div>
-          <span className="mood-bar-eyebrow">
-            <Sparkles size={13} aria-hidden="true" /> Shop by Mood
-          </span>
+          <span className="lux-eyebrow">ATELIER ATMOSPHERE</span>
           {!compact && (
-            <p className="mood-bar-sub">
+            <p className="lux-mood-sub">
               {activeMood
                 ? `${activeMood.name} — ${activeMood.tagline || activeMood.description}`
-                : "Transform the entire storefront theme, curated picks, and ambient music to match your vibe."}
+                : "Tailor the editorial palette, curated edit, and studio soundscape."}
             </p>
           )}
         </div>
 
-        <div className="mood-audio-controls">
+        <div className="lux-mood-controls">
           <button
             type="button"
-            className={`mood-music-pill${isMusicPlaying ? " playing" : ""}`}
+            className={`lux-mood-audio${isMusicPlaying ? " playing" : ""}`}
             onClick={toggleMusic}
           >
-            {isMusicPlaying ? <Music2 size={14} /> : <VolumeX size={14} />}
-            <span>
-              {isMusicPlaying
-                ? activeMood?.musicTitle || "Playing Mood Audio"
-                : "Play Mood Music"}
-            </span>
+            {isMusicPlaying ? <Music2 size={13} /> : <VolumeX size={13} />}
+            <span>{isMusicPlaying ? activeMood?.musicTitle || "STUDIO AUDIO ON" : "SOUNDTRACK"}</span>
           </button>
           {isMusicPlaying && (
-            <label className="mood-volume" aria-label="Music volume">
-              <Volume2 size={14} aria-hidden="true" />
+            <label className="lux-mood-vol" aria-label="Soundtrack volume">
+              <Volume2 size={13} aria-hidden="true" />
               <input
                 type="range"
                 min="0.05"
@@ -80,14 +74,14 @@ const MoodBar = ({ compact = false }) => {
             </label>
           )}
           {activeMood && (
-            <button type="button" className="mood-reset-btn" onClick={clearMood} title="Reset to default theme">
-              <RotateCcw size={13} /> Reset
+            <button type="button" className="lux-mood-reset" onClick={clearMood}>
+              <RotateCcw size={12} /> RESET
             </button>
           )}
         </div>
       </div>
 
-      <div className="mood-pills" role="tablist" aria-label="Storefront moods">
+      <div className="lux-mood-tabs" role="tablist" aria-label="Storefront atmospheres">
         {moods.map((mood) => {
           const Icon = ICON_MAP[mood.icon] || Sparkles;
           const isSelected = activeMood?.slug === mood.slug;
@@ -97,26 +91,11 @@ const MoodBar = ({ compact = false }) => {
               type="button"
               role="tab"
               aria-selected={isSelected}
-              whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className={`mood-pill${isSelected ? " active" : ""}`}
-              style={
-                isSelected
-                  ? {
-                      background: mood.theme?.accent || "var(--accent)",
-                      borderColor: mood.theme?.accent || "var(--accent)",
-                      color: "#fff",
-                    }
-                  : { "--pill-accent": mood.theme?.accent || "#244b3b" }
-              }
+              className={`lux-mood-tab${isSelected ? " active" : ""}`}
               onClick={() => (isSelected ? clearMood() : selectMood(mood.slug))}
             >
-              <span
-                className="mood-swatch"
-                style={{ background: mood.theme?.accent || "#244b3b" }}
-                aria-hidden="true"
-              />
-              <Icon size={14} aria-hidden="true" />
+              <Icon size={13} strokeWidth={1.5} aria-hidden="true" />
               <span>{mood.name}</span>
             </motion.button>
           );

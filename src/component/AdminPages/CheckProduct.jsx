@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Flame, PackagePlus, Pencil, Star, Trash2, TrendingUp, X } from "lucide-react";
+import { Box, Flame, PackagePlus, Pencil, Star, Trash2, TrendingUp, X } from "lucide-react";
 import toast from "react-hot-toast";
 import AdminPlane from "./AdminPlane";
 import { imageUrl } from "../../lib/api";
@@ -31,6 +31,9 @@ const CheckProduct = () => {
       productPrice: product.productPrice ?? 0,
       discountedPrice: product.discountedPrice ?? "",
       stockQuantity: product.stockQuantity ?? 0,
+      garmentCategory: product.garmentCategory || "auto",
+      fabric: product.fabric || "",
+      model3dUrl: product.model3dUrl || "",
       isTrending: Boolean(product.isTrending),
       isBestSeller: Boolean(product.isBestSeller),
       isFlashSale: Boolean(product.isFlashSale),
@@ -118,6 +121,11 @@ const CheckProduct = () => {
             {visible.map((product) => (
               <article className="admin-product-card" key={product._id}>
                 <Link to={`/productDetail/${product._id}`} className="admin-product-image">
+                  {product.model3dUrl && (
+                    <span className="admin-product-3d-badge" title="3D GLB/GLTF model enabled">
+                      <Box size={10} /> 3D
+                    </span>
+                  )}
                   {product.productImg?.[0] ? (
                     <img src={imageUrl(product.productImg[0])} alt={product.productName} loading="lazy" />
                   ) : (
@@ -216,6 +224,23 @@ const CheckProduct = () => {
                   <div>
                     <label>Stock</label>
                     <input type="number" min="0" value={editForm.stockQuantity} onChange={(e) => setEditForm({ ...editForm, stockQuantity: Number(e.target.value) })} />
+                  </div>
+                  <div>
+                    <label>Try-On Category</label>
+                    <select value={editForm.garmentCategory} onChange={(e) => setEditForm({ ...editForm, garmentCategory: e.target.value })}>
+                      <option value="auto">Auto-detect</option>
+                      <option value="tops">Tops / Outerwear</option>
+                      <option value="bottoms">Bottoms / Trousers</option>
+                      <option value="one-pieces">One-Pieces / Dresses</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Fabric Composition</label>
+                    <input value={editForm.fabric} onChange={(e) => setEditForm({ ...editForm, fabric: e.target.value })} placeholder="100% Cashmere" />
+                  </div>
+                  <div style={{ gridColumn: "1 / -1" }}>
+                    <label>3D Model URL (.glb / .gltf)</label>
+                    <input value={editForm.model3dUrl} onChange={(e) => setEditForm({ ...editForm, model3dUrl: e.target.value })} placeholder="https://... or uploaded filename.glb" />
                   </div>
                 </div>
                 <div className="settings-toggles">
